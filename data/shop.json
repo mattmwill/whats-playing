@@ -1,0 +1,605 @@
+{
+ "order": [
+  "musa",
+  "skies",
+  "brasileira",
+  "clouds",
+  "morning",
+  "topology",
+  "spirit",
+  "casa",
+  "amara",
+  "wede",
+  "lucas",
+  "howe"
+ ],
+ "sections": [
+  {
+   "wall": "For the hour",
+   "cards": [
+    {
+     "id": "first-coffee",
+     "name": "First coffee",
+     "note": "Nothing in here will ask you a question before you’re ready.",
+     "paper": "#fff3c9",
+     "ids": [
+      "morning",
+      "casa",
+      "lucas"
+     ]
+    },
+    {
+     "id": "windows-open",
+     "name": "Cooking, windows open",
+     "note": "Things that move without shoving.",
+     "paper": "#ffd9c2",
+     "ids": [
+      "amara",
+      "brasileira",
+      "wede",
+      "casa"
+     ]
+    },
+    {
+     "id": "one-lamp",
+     "name": "One lamp on",
+     "note": "For after the dishes, before bed. Keep it low.",
+     "paper": "#dfe3ff",
+     "ids": [
+      "musa",
+      "spirit",
+      "clouds"
+     ]
+    },
+    {
+     "id": "sit-down",
+     "name": "Sit down for this one",
+     "note": "A whole side. Phone in the other room.",
+     "paper": "#d8efdc",
+     "ids": [
+      "skies",
+      "topology",
+      "musa"
+     ]
+    },
+    {
+     "id": "rain",
+     "name": "Rain on the glass",
+     "note": "You know the kind of day.",
+     "paper": "#e2ecf2",
+     "ids": [
+      "howe",
+      "clouds",
+      "lucas",
+      "spirit"
+     ]
+    }
+   ]
+  },
+  {
+   "wall": "From where",
+   "cards": [
+    {
+     "id": "japan",
+     "name": "Japan, or by way of it",
+     "note": "Look for the obi, the paper strip down the side. If it’s still on, it costs more.",
+     "paper": "#ffdcdc",
+     "ids": [
+      "topology",
+      "morning",
+      "casa"
+     ]
+    },
+    {
+     "id": "brazil",
+     "name": "Brazil",
+     "note": "One in Jobim’s house, one out in the trees.",
+     "paper": "#d5f0d8",
+     "ids": [
+      "casa",
+      "brasileira"
+     ]
+    },
+    {
+     "id": "dakar-addis",
+     "name": "Dakar to Addis, late",
+     "note": "A nightclub singer and a hotel band, neither in a rush to go home.",
+     "paper": "#ffe2a8",
+     "ids": [
+      "amara",
+      "wede"
+     ]
+    },
+    {
+     "id": "chicago-detroit",
+     "name": "Chicago and Detroit",
+     "note": "A planetarium, a balladeer and a man with a sitar.",
+     "paper": "#dbe2ee",
+     "ids": [
+      "skies",
+      "spirit",
+      "lucas"
+     ]
+    },
+    {
+     "id": "grey-europe",
+     "name": "Under grey skies",
+     "note": "Yorkshire and Amsterdam. Bring a coat.",
+     "paper": "#e6e0f0",
+     "ids": [
+      "howe",
+      "clouds"
+     ]
+    }
+   ]
+  },
+  {
+   "wall": "On the label",
+   "cards": [
+    {
+     "id": "own-press",
+     "name": "Did it themselves",
+     "note": "The musicians put these out, so nobody could tell them no.",
+     "paper": "#ffe9b8",
+     "ids": [
+      "musa",
+      "lucas"
+     ]
+    },
+    {
+     "id": "rescuers",
+     "name": "The rescuers",
+     "note": "Numero, Mr Bongo, BBE, Analog Africa, Awesome Tapes. If you see the name, pull it out and look.",
+     "paper": "#d9eef0",
+     "ids": [
+      "howe",
+      "brasileira",
+      "topology",
+      "amara",
+      "wede"
+     ]
+    },
+    {
+     "id": "mfm",
+     "name": "Music From Memory",
+     "note": "One of theirs, and one they helped people find.",
+     "paper": "#e4f3d3",
+     "ids": [
+      "clouds",
+      "brasileira"
+     ]
+    },
+    {
+     "id": "big-company",
+     "name": "Big company, odd corner",
+     "note": "JVC and Warner Japan, when nobody upstairs was looking.",
+     "paper": "#f4dcec",
+     "ids": [
+      "morning",
+      "casa"
+     ]
+    },
+    {
+     "id": "well-cut",
+     "name": "For the good system",
+     "note": "Cut and pressed by people who fuss.",
+     "paper": "#e9e9e3",
+     "ids": [
+      "spirit",
+      "musa",
+      "topology",
+      "skies"
+     ]
+    }
+   ]
+  },
+  {
+   "wall": "On whose word",
+   "cards": [
+    {
+     "id": "isc",
+     "name": "In Sheep’s Clothing",
+     "note": "A listening bar’s worth of taste, out of Los Angeles.",
+     "paper": "#fbe3cf",
+     "ids": [
+      "musa",
+      "skies",
+      "casa",
+      "morning"
+     ]
+    },
+    {
+     "id": "ad",
+     "name": "Aquarium Drunkard",
+     "note": "Patient people with long memories.",
+     "paper": "#dcecd6",
+     "ids": [
+      "lucas",
+      "wede",
+      "musa"
+     ]
+    },
+    {
+     "id": "one-person",
+     "name": "One person swears by it",
+     "note": "No crowd behind these. Sometimes that’s the better sign.",
+     "paper": "#ffd6d0",
+     "ids": [
+      "spirit",
+      "topology",
+      "skies"
+     ]
+    },
+    {
+     "id": "label-word",
+     "name": "The label’s own word",
+     "note": "They sell it, so squint a little. They also went and found it.",
+     "paper": "#d7e3f7",
+     "ids": [
+      "amara",
+      "howe",
+      "brasileira",
+      "topology"
+     ]
+    }
+   ]
+  }
+ ],
+ "back": [
+  {
+   "artist": "Bobby Hutcherson",
+   "title": "Medina",
+   "url": "https://endofanear.com/products/602448498564",
+   "where": "End of an Ear",
+   "why": "Stanley Cowell and Harold Land in the same band. $38.99 on the day I looked.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Art Lande",
+   "title": "Rubisa Patrol",
+   "url": "https://insheepsclothinghifi.com/album/art-lande-mark-isham-bill-douglass-glenn-cronkhite-rubisa-patrol/",
+   "where": "In Sheep’s Clothing",
+   "why": "Bamboo flute and a great deal of air. ECM, 1976.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Mal Waldron",
+   "title": "Tokyo Reverie",
+   "url": "https://www.thevinylfactory.com/features/free-modern-jazz-japan-in-pictures",
+   "where": "The Vinyl Factory",
+   "why": "Solo piano from 1970 that only came out in Japan.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Brendan Eder Ensemble",
+   "title": "Therapy",
+   "url": "https://insheepsclothinghifi.com/album/brendan-eder-ensemble-therapy/",
+   "where": "In Sheep’s Clothing",
+   "why": "Woodwinds in a big echoing church, playing two Aphex Twin tunes.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Sadayasu Fujii Trio",
+   "title": "Psalm",
+   "url": "https://www.thevinylfactory.com/features/free-modern-jazz-japan-in-pictures",
+   "where": "The Vinyl Factory",
+   "why": "A 1984 private press. One of Tony Higgins’ picks.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Adele Sebastian",
+   "title": "Desert Fairy Princess",
+   "url": "https://insheepsclothinghifi.com/album/adele-sebastian-desert-fairy-princess/",
+   "where": "In Sheep’s Clothing",
+   "why": "The title got me. So did finding a flute in charge.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Sacbé",
+   "title": "Sacbé",
+   "url": "https://insheepsclothinghifi.com/album/sacbe-s-t/",
+   "where": "In Sheep’s Clothing",
+   "why": "Three brothers and what’s billed as Mexico’s first fusion band.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Billy Harper",
+   "title": "Is It Not True, Simply Because You Cannot Believe It",
+   "url": "https://hebtro.co/tokyo-jazz-joints/",
+   "where": "Tokyo Jazz Joints",
+   "why": "One tune, not an album. Same top five that gave us Spirit Sensitive.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "George Adams & Don Pullen",
+   "title": "Song from the Old Country",
+   "url": "https://hebtro.co/tokyo-jazz-joints/",
+   "where": "Tokyo Jazz Joints",
+   "why": "Also one tune, also from that list. I need to find the right record for it.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Seigén Ono",
+   "title": "Seigén",
+   "url": "https://insheepsclothinghifi.com/jvc-music-interior/",
+   "where": "In Sheep’s Clothing",
+   "why": "From the same JVC guide as Morning Picture.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Ichiko Hashimoto",
+   "title": "Ichiko",
+   "url": "https://insheepsclothinghifi.com/jvc-music-interior/",
+   "where": "In Sheep’s Clothing",
+   "why": "Another from that guide. Nobody seems to mention her enough.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Yoshio Suzuki",
+   "title": "Touch of Rain",
+   "url": "https://insheepsclothinghifi.com/jvc-music-interior/",
+   "where": "In Sheep’s Clothing",
+   "why": "What he did after Morning Picture.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Doug Hammond",
+   "title": "The Messenger",
+   "url": "https://www.nts.live/shows/pentagon-faceslap/episodes/pentagon-faceslap-23rd-november-2024",
+   "where": "NTS Radio",
+   "why": "Played on the same show as a Stanley Cowell tune.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Art Lande",
+   "title": "Desert Marauders",
+   "url": "https://www.nts.live/shows/pentagon-faceslap/episodes/pentagon-faceslap-23rd-november-2024",
+   "where": "NTS Radio",
+   "why": "Second time his name came up while I was looking.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Orchestre Massako",
+   "title": "Orchestre Massako",
+   "url": "https://endofanear.com/products/4260126061484",
+   "where": "End of an Ear",
+   "why": "The band behind some of Amara Touré’s songs. Sold out when I looked.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Hailu Mergia & the Walias",
+   "title": "Tezeta",
+   "url": "https://endofanear.com/products/843563134993",
+   "where": "End of an Ear",
+   "why": "His other band. $18.99 and in stock in Austin.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Isao Suzuki",
+   "title": "Blow Up",
+   "url": "https://lightintheattic.net/products/blow-up",
+   "where": "Light in the Attic",
+   "why": "Another Suzuki, another bassist. No relation that I know of.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Mário Castro Neves & Samba S.A.",
+   "title": "Mário Castro Neves & Samba S.A.",
+   "url": "https://mrbongo.bandcamp.com/album/m-rio-castro-neves-samba-s-a",
+   "where": "Mr Bongo",
+   "why": "Brazil again, sunnier side of the street.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Minas",
+   "title": "Num Dia Azul",
+   "url": "https://beatcaffeine.com/uks-mr-bongo-reissues-two-essential-brazilian-gems/",
+   "where": "Beat Caffeine",
+   "why": "A Mr Bongo reissue I’d never heard of.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Terry Callier",
+   "title": "The New Folk Sound of Terry Callier",
+   "url": "https://aquariumdrunkard.com/2018/10/10/the-new-folk-sound-of-terry-callier/",
+   "where": "Aquarium Drunkard",
+   "why": "A folk record with two basses on it. Sits right between Ted Lucas and Phil Cohran.",
+   "added": "2026-12-31"
+  },
+  {
+   "artist": "Various",
+   "title": "Spirit of France",
+   "url": "https://aquariumdrunkard.com/2023/03/07/spirit-of-france/",
+   "where": "Aquarium Drunkard",
+   "why": "A compilation from a corner I know nothing about.",
+   "added": "2026-12-31"
+  }
+ ],
+ "tucked": {
+  "musa": "Tokyo Reverie",
+  "skies": "The New Folk Sound of Terry Callier",
+  "morning": "Ichiko",
+  "topology": "Psalm",
+  "spirit": "Is It Not True, Simply Because You Cannot Believe It",
+  "amara": "Orchestre Massako",
+  "wede": "Tezeta"
+ },
+ "watch": {
+  "labels": [
+   [
+    "Strata-East",
+    "Stanley Cowell’s label. Old copies cost, new ones don’t."
+   ],
+   [
+    "India Navigation",
+    "Chico Freeman’s label. Catalogue numbers start IN."
+   ],
+   [
+    "JVC Music Interior",
+    "Numbers start JMI. Usually under ambient or new age."
+   ],
+   [
+    "Music From Memory",
+    "Numbers start MFM."
+   ],
+   [
+    "BBE J Jazz Masterclass",
+    "Japanese jazz, reissued with a paper strip (obi) down the side."
+   ],
+   [
+    "Analog Africa",
+    "End of an Ear had them on its front page on Dec 31."
+   ],
+   [
+    "Awesome Tapes From Africa",
+    "Numbers start ATFA."
+   ],
+   [
+    "Mr Bongo",
+    "For Brazil. Numbers start MRBLP."
+   ],
+   [
+    "Numero Group",
+    "Numbers start NUM."
+   ],
+   [
+    "Aketa’s Disk",
+    "Tiny Japanese runs, numbers start AD. If you see one, ask the price sitting down."
+   ]
+  ],
+  "names": [
+   [
+    "Cecil McBee",
+    "Bass on Spirit Sensitive."
+   ],
+   [
+    "John Hicks",
+    "Piano on Spirit Sensitive."
+   ],
+   [
+    "Harold Land",
+    "Tenor on Topology, and on Bobby Hutcherson’s Medina. End of an Ear had Medina at $38.99 on Dec 31."
+   ],
+   [
+    "Orchestre Massako",
+    "Played behind Amara Touré."
+   ],
+   [
+    "Hailu Mergia",
+    "Tezeta, with the Walias, was $18.99 at End of an Ear on Dec 31."
+   ],
+   [
+    "Ryuichi Sakamoto",
+    "His trio album 1996 is back as a double, with its paper strip. $41.95 at Turntable Lab on Dec 31."
+   ],
+   [
+    "Uakti",
+    "The percussion group on Brasileira."
+   ],
+   [
+    "Gigi Masin",
+    "Rhodes and piano on Clouds."
+   ],
+   [
+    "鈴木良雄",
+    "Yoshio Suzuki, as his name reads on a Japanese copy."
+   ],
+   [
+    "坂本龍一",
+    "Ryuichi Sakamoto, the same way."
+   ]
+  ]
+ },
+ "corner": {
+  "checked": "2026-12-31",
+  "people": [
+   [
+    "In Sheep’s Clothing",
+    "https://insheepsclothinghifi.com/",
+    "Listening-culture people from Los Angeles. Write-ups on single albums, and guides worth a whole evening. Four of the records out front came from them."
+   ],
+   [
+    "Tokyo Jazz Joints",
+    "https://hebtro.co/tokyo-jazz-joints/",
+    "Philip Arneill photographs Japan’s jazz listening bars before they close. This is an interview where he names five favourites."
+   ],
+   [
+    "Aquarium Drunkard",
+    "https://aquariumdrunkard.com/",
+    "A long-running music journal with a soft spot for the overlooked. Some pieces are for subscribers."
+   ],
+   [
+    "NTS Radio",
+    "https://www.nts.live/shows/john-gomez",
+    "John Gómez’s show, for Brazil and further out."
+   ],
+   [
+    "The Vinyl Factory",
+    "https://www.thevinylfactory.com/features/free-modern-jazz-japan-in-pictures",
+    "Tony Higgins on fifteen Japanese jazz records. Most of a back room by itself."
+   ],
+   [
+    "BBE",
+    "https://bbemusic.com/product/topology",
+    "Home of the J Jazz Masterclass reissues."
+   ],
+   [
+    "Mr Bongo",
+    "https://www.mrbongo.com/",
+    "Brazil, mostly, done with care."
+   ],
+   [
+    "Analog Africa",
+    "https://analogafrica.bandcamp.com/",
+    "They go and find the musicians."
+   ],
+   [
+    "Numero Group",
+    "https://numerogroup.com/",
+    "The patron saints of records that nearly didn’t happen."
+   ],
+   [
+    "Light in the Attic",
+    "https://lightintheattic.net/",
+    "I’ve only been through their shop so far, not their writing."
+   ]
+  ],
+  "closed": "Two pages wouldn’t open for me: Tracking Angle and Awesome Tapes From Africa. I haven’t been through dublab, Dust & Grooves’ own site, WRWTFWW and We Release Jazz, or Music From Memory’s own pages yet. They’re first in line for the next batch.",
+  "austin": [
+   {
+    "name": "Obi",
+    "where": "2055 South Lamar",
+    "url": "https://obiatx.com/",
+    "what": "Art and photo books, records and objects, from photographer Michael Magers and creative director Sergio Alcocer. Japanese pressings, paper strips and all. Just north of Loro.",
+    "hours": "Closed for the holidays, December 24 to January 6. Before that it was open noon to 7. They post hours on Instagram, @obiatx.",
+    "how": "From their site, and CultureMap, October 2026."
+   },
+   {
+    "name": "Equipment Room",
+    "where": "Under the Hotel Magdalena, 1101 Music Lane",
+    "url": "https://equipmentroom.com/",
+    "what": "A listening bar. They also run sit-down album nights called Omakase Vinyl.",
+    "hours": "Monday to Thursday 5 to midnight, Friday 5 to 2, Saturday 2 to 2, closed Sunday.",
+    "how": "From a search excerpt of their site. Another listing says they close Mondays, so call first."
+   },
+   {
+    "name": "Breakaway Records",
+    "where": "211 West North Loop",
+    "url": "https://breakawayrecordshop.com/home",
+    "what": "Used LPs and 45s, strong on soul, with a listening station and old hi-fi gear. Since 2008. 512-538-0174.",
+    "hours": "Every day, 11 to 7.",
+    "how": "From a search excerpt of their site. The Chronicle says 11 to 8."
+   },
+   {
+    "name": "End of an Ear",
+    "where": "4304 Clawson Road",
+    "url": "https://endofanear.com/",
+    "what": "New and used, adventurous, good on jazz, reggae and African reissues. Since 2005. 512-462-6008.",
+    "hours": "11 to 8.",
+    "how": "From their site."
+   }
+  ],
+  "obi": "The paper strip wrapped around the edge of a Japanese record, printed with the title, the price and a few notes. The word means a kimono sash. They tear and get thrown out, so a copy that still has one costs more. The coloured strip beside each sleeve here is the same idea.",
+  "method": "I haven’t heard these records the way you will. The notes on sound come from credits, pressing details and the people who led me here, and where I’m guessing I’ve tried to say so. Prices are what was being asked on the date shown. The covers load live from Apple Music, and from the Cover Art Archive for Spirit Sensitive. The pressing in your hand may look a little different."
+ }
+}
