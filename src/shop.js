@@ -60,7 +60,7 @@ const lookOf=it=>it.id?R.get(it.id).look:WALL;
 function make(i){
   const it=list[i],d=document.createElement('div');d.className='sleeve';
   if(it.id){const r=R.get(it.id),l=r.look;d.style.setProperty('--o',l.obi);d.style.setProperty('--oi',l.obiInk);
-    d.innerHTML=`<div class="face" style="background:${l.obi}">${svg(it.id,800)}</div><div class="obi"><div><b>${esc(r.title)}</b><span>${esc(r.strip||r.artist)}</span></div><div style="flex-direction:column;align-items:center">${r.native?`<em lang="ja">${esc(r.native)}</em>`:''}<em>${esc(r.year)}</em></div></div>`;}
+    d.innerHTML=`<div class="face" style="background:${l.obi}">${svg(it.id,800)}</div><div class="obi"><div><b>${esc(r.title)}</b><span>${esc(r.strip||r.artist)}</span></div><div style="flex-direction:column;align-items:center">${r.native?`<em lang="ja">${esc(r.native)}</em>`:''}<em${r.year.length>4?' class="span"':''}>${esc(r.year)}</em></div></div>`;}
   else d.innerHTML=`<div class="face divider" style="background:${esc(it.card.paper)}"><b>${esc(it.card.name)}</b><span>${esc(it.card.note)}</span></div>`;
   deck.append(d);els.set(i,d);return d;
 }
