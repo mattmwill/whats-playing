@@ -117,31 +117,36 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="said" id="said"></div>
  </div>
  <article class="jacket" id="jacket" aria-label="Inside the jacket" hidden>
-  <div class="spread" id="spread"><div class="lid" id="lid"><div class="inner" id="inner"></div><div class="outer" id="outer" aria-hidden="true"></div><i class="rim"></i></div><div class="leaf" id="leaf"></div></div>
+  <div class="spread" id="spread"><div class="book" id="book"><div class="lid" id="lid"><div class="inner" id="inner"></div><div class="outer" id="outer" aria-hidden="true"></div><i class="rim"></i></div><div class="leaf" id="leaf"></div></div></div>
   <div class="loose" id="loose"></div>
   <div class="shut" id="shut"></div>
  </article>
 </main>
 
 <style>
-/* The jacket, opened on its spine. --W is one side of it, --J its height when shut. The lid is the front cover: art outside, print inside. */
+/* The jacket, opened on its spine and seen as if you're holding it. --W is one side of it, --J its height when shut. The lid is the front cover: art outside, print inside. It swings toward you, over the leaf, and the light gets in as it goes. */
 .jacket{--W:calc(100vw - 26px);--J:calc(var(--W)/1.155);--b:calc(var(--W)*.016);--paper:color-mix(in srgb,var(--room) 9%,#fff);position:relative;z-index:52;padding-top:4px;touch-action:pan-y}
-.spread{position:relative;width:var(--W);margin-left:14px;perspective:calc(var(--W)*4.2);perspective-origin:0 calc(var(--J)*.5);transform-origin:0 0}
-.lid{position:absolute;right:100%;top:0;width:var(--W);height:var(--J);transform-origin:100% 50%;transform-style:preserve-3d}
+.spread{position:relative;width:var(--W);margin-left:14px;perspective:calc(var(--W)*3.2);perspective-origin:50% calc(var(--J)*.3);transform-origin:0 0}
+.book{position:relative;transform-style:preserve-3d;transform-origin:50% calc(var(--J)*.5)}
+.lid{position:absolute;right:100%;top:0;z-index:2;width:var(--W);height:var(--J);transform-origin:100% 50%;transform-style:preserve-3d}
 .inner{position:absolute;inset:0;background:linear-gradient(270deg,rgb(0 0 0/.3),transparent 7%),var(--grain),var(--obi);color:var(--obiInk);-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .outer{position:absolute;left:0;top:0;width:var(--W);height:var(--J);--S:var(--J);transform:rotateY(180deg) translateZ(var(--b));-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .outer>div{position:absolute;right:0;top:0;width:var(--J);height:var(--J)}
-.rim{position:absolute;left:0;top:0;width:var(--b);height:var(--J);background:linear-gradient(90deg,#fff,#d9d6cd);transform-origin:0 50%;transform:rotateY(90deg)}
-.leaf{position:relative;min-height:var(--J);background:linear-gradient(90deg,rgb(0 0 0/.24),transparent 5%),var(--paper);--ink:#1c1b19;color:var(--ink);border-radius:0 2px 2px 0;box-shadow:0 0 0 1px rgb(0 0 0/.1),0 22px 24px -18px rgb(0 0 0/.55)}
+.inner::after,.outer::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none}
+.rim{position:absolute;left:0;top:0;width:var(--b);height:var(--J);background:linear-gradient(90deg,#fff,#cfcbc0);transform-origin:0 50%;transform:rotateY(90deg)}
+.leaf{position:relative;z-index:1;overflow:hidden;min-height:var(--J);background:linear-gradient(90deg,rgb(0 0 0/.24),transparent 5%),var(--paper);--ink:#1c1b19;color:var(--ink);border-radius:0 2px 2px 0;box-shadow:0 0 0 1px rgb(0 0 0/.1),0 22px 24px -18px rgb(0 0 0/.55);transform-origin:0 50%}
+.leaf::after{content:"";position:absolute;top:0;bottom:0;left:0;width:200%;background:linear-gradient(90deg,#000 0 52%,rgb(0 0 0/.55) 74%,rgb(0 0 0/.16) 90%,transparent);opacity:var(--dusk,0);transform:translateX(var(--sweep,-100%));pointer-events:none}
+.flat .leaf::after,.flat .inner::after{display:none}
 .opened .crate{position:absolute;top:0;left:0;right:0}
-.opened .sleeve.front>:not(.disc){visibility:hidden}
-.flat .crate{visibility:hidden}.flat .lid,.flat .inner{transform-style:flat;-webkit-backface-visibility:visible;backface-visibility:visible}.flat .outer,.flat .rim{display:none}
+.opened .sleeve.front>:not(.disc){visibility:hidden}.opened .disc{visibility:hidden;transition:transform .26s ease-in,visibility 0s .26s}
+.flat .crate{visibility:hidden}.flat .book,.flat .lid,.flat .inner{transform-style:flat;-webkit-backface-visibility:visible;backface-visibility:visible}.flat .outer,.flat .rim{display:none}
 .jacket:not(.flat *) .loose{pointer-events:none}
 .shut{position:sticky;bottom:calc(var(--lip) - 6px);z-index:3;display:flex;gap:8px;margin-top:26px;padding:10px 22px 20px;background:var(--room);box-shadow:0 -1px 0 color-mix(in srgb,var(--ink) 26%,transparent),0 70px 0 var(--room)}
 .shut .btn{padding:0 16px}
 @media(min-width:700px){
  .jacket{--W:min(calc((100vw - 40px)/2),660px,max(300px,calc((100svh - 52px - var(--lip) - 96px)*1.155)))}
- .spread{width:calc(var(--W)*2);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;perspective-origin:50% calc(var(--J)*.5);transform-origin:50% 0}
+ .spread{width:calc(var(--W)*2);margin:0 auto;transform-origin:50% 0}
+ .book{display:grid;grid-template-columns:1fr 1fr}
  .lid{position:relative;right:auto;height:auto;min-height:var(--J)}
  .inner{position:relative;inset:auto;height:100%;border-radius:2px 0 0 2px;box-shadow:0 0 0 1px rgb(0 0 0/.1),0 22px 24px -18px rgb(0 0 0/.55)}
  .loose{width:calc(var(--W)*2);margin-inline:auto}

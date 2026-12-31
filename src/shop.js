@@ -52,7 +52,7 @@ setTimeout(()=>sync(false),0);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false)});
 
 /* ---------- The crate ---------- */
-const stage=$('stage'),deck=$('deck'),driver=$('driver'),said=$('said'),room=$('v-room'),crate=$('crate'),jacket=$('jacket'),spread=$('spread'),lid=$('lid'),inner=$('inner'),leaf=$('leaf');
+const stage=$('stage'),deck=$('deck'),driver=$('driver'),said=$('said'),room=$('v-room'),crate=$('crate'),jacket=$('jacket'),spread=$('spread'),book=$('book'),lid=$('lid'),inner=$('inner'),leaf=$('leaf');
 let list=[],at=0,ctx='',cameBy=null,els=new Map(),disc=null,settleT=0,shown=-1;
 const FRONT=()=>[...DATA.order.map(id=>({id})),{card:{name:'That’s the front crate',note:'Flip back through, try the sections, or duck into the back room.',paper:'#f7f7f2',end:1}}];
 const sectionList=c=>[{card:c},...c.ids.map(id=>({id}))];
@@ -132,15 +132,15 @@ const down=e=>{
 const move=e=>{const h=drag;if(!h||e.pointerId!==h.id)return;const dx=e.clientX-h.x,dy=e.clientY-h.y;
   if(!h.mode){if(Math.hypot(dx,dy)<7)return;dragged=true;
     h.mode=Math.abs(dy)>=Math.abs(dx)*.8?'flip':dx<0&&list[at]?.id&&Math.abs(pos-at)<.02?'open':'none';
-    if(h.mode==='open'){ready();h.x0=e.clientX;h.lx=e.clientX;h.reach=Math.max(geo.S*.35,h.x-(stage.getBoundingClientRect().left+geo.L-geo.S*.155))}}
+    if(h.mode==='open'){ready();h.x0=h.lx=e.clientX;h.reach=clamp(h.x-stage.getBoundingClientRect().left+geo.S*.25,geo.S*.8,geo.S*1.45)}}
   if(h.mode==='flip'){let v=h.p+dy/(geo.S*.9);if(v<0)v*=.25;if(v>last())v=last()+(v-last())*.25;
     const dt=e.timeStamp-h.lt;if(dt>0){h.v=h.v*.4+(e.clientY-h.ly)/dt/(geo.S*.9)*1000*.6;h.ly=e.clientY;h.lt=e.timeStamp}
     pos=v;onFlip()}
   else if(h.mode==='open'){const dt=e.timeStamp-h.lt;if(dt>0){h.v=h.v*.4+(e.clientX-h.lx)/dt*.6;h.lx=e.clientX;h.lt=e.timeStamp}
-    fold=Math.acos(clamp(1-Math.max(0,h.x0-e.clientX)/h.reach,-1,1))/Math.PI;lay()}};
+    fold=clamp((h.x0-e.clientX)/h.reach,0,1);lay()}};
 const letGo=e=>{const h=drag;if(!h||e.pointerId!==h.id)return;drag=null;setTimeout(()=>{dragged=false},60);const ok=e.type==='pointerup';
   if(h.mode==='flip'){const from=Math.round(h.p),v=e.timeStamp-h.lt>90?0:h.v;vel=v;glide(clamp(!ok?Math.round(pos):v>1?Math.ceil(pos):v<-1?Math.floor(pos):Math.abs(pos-from)>.28?from+Math.sign(pos-from):from,from-1,from+1));return}
-  if(h.mode==='open'){const v=e.timeStamp-h.lt>90?0:h.v;swing(ok&&v<.3&&(fold>.33||v<-.25)?1:0);return}
+  if(h.mode==='open'){const v=e.timeStamp-h.lt>90?0:h.v;fv=clamp(-v*1000/h.reach,-4,4);swing(ok&&v<.3&&(fold>.36||v<-.25)?1:0);return}
   if(pos!==Math.round(pos)){dragged=true;glide(Math.round(pos))}};
 driver.addEventListener('pointerdown',down);driver.addEventListener('pointermove',move);driver.addEventListener('pointerup',letGo);driver.addEventListener('pointercancel',letGo);
 // Tap the sleeve to open it, the ones peeking over the top to flip on, the pile at your end to flip back.
@@ -206,37 +206,47 @@ const wide=()=>matchMedia('(min-width:700px)').matches;
 const seat=()=>{const b=$('band'),home=wide()?inner:leaf;if(b&&b.parentNode!==home)home.prepend(b)}; // credits go inside the cover if there are two sides to read, on top if there's one
 const clearOut=()=>{delete jacket.dataset.id;for(const i of['inner','outer','leaf','loose','shut'])$(i).innerHTML=''};
 function survey(){ // where the shut sleeve stands and where the open jacket lies, so one can become the other
-  spread.style.transform='none';const a=els.get(at).querySelector('.face').getBoundingClientRect(),b=leaf.getBoundingClientRect();
-  from={x:a.left-a.width*.155-b.left,y:a.top-b.top,k:a.width*1.155/b.width,extra:Math.max(0,b.height-b.width/1.155)};
+  for(const x of[spread,book,lid,leaf])x.style.transform='none';crate.style.transform='';
+  const a=els.get(at).querySelector('.face').getBoundingClientRect(),b=leaf.getBoundingClientRect();
+  from={x:a.left-a.width*.155-b.left,y:a.top-b.top,k:a.width*1.155/b.width,extra:Math.max(0,b.height-b.width/1.155),two:wide()};
 }
 function ready(){
   const r=R.get(list[at].id);if(!r||open())return!!r;
   if(jacket.dataset.id!==r.id)writeNotes(r);scrollTo(0,0);jacket.hidden=false;body.classList.add('opened');stage.classList.remove('playing','handed');
   cancelAnimationFrame(fanim);fold=fv=lift=0;survey();lay();return true;
 }
+// One moment of the opening. The cover turns from lying on the page (0) to lying beside it (1), always between you and the page.
+// Halfway, both sides lean in toward you and the far edge drops back, the way a jacket sits in your hands.
 function lay(){
-  const f=clamp(fold,0,1),q=f*f*(3-2*f),up=lift*clamp((f-.62)/.38,0,1)**2,c=from.extra*(1-clamp((f-.5)/.5,0,1)),clip=c>.5?`inset(-30px -30px ${c.toFixed(1)}px -30px)`:'';
+  const f=clamp(fold,0,1),q=f*f*(3-2*f),a=f*Math.PI,held=Math.sin(a),up=lift*clamp((f-.62)/.38,0,1)**2,c=from.extra*(1-clamp((f-.7)/.3,0,1)),clip=c>.5?`inset(-30px -30px ${c.toFixed(1)}px -30px)`:'';
   spread.style.transform=`translate(${(from.x*(1-q)).toFixed(2)}px,${(from.y*(1-q)-up).toFixed(2)}px) scale(${(1+(from.k-1)*(1-q)).toFixed(4)})`;
-  lid.style.transform=`rotateY(${(180*(1-fold)).toFixed(2)}deg)`;leaf.style.clipPath=inner.style.clipPath=clip;
-  crate.style.opacity=(1-f*1.7).toFixed(3);$('loose').style.opacity=$('shut').style.opacity=clamp((f-.7)/.3,0,1).toFixed(3);
+  spread.style.perspectiveOrigin=from.two?`${(75-25*q).toFixed(2)}% calc(var(--J)*.3)`:'';
+  book.style.transform=`translateY(calc(var(--J)*${(.045*held).toFixed(4)})) rotateX(${(5*held).toFixed(2)}deg)`;
+  leaf.style.transform=`rotateY(${(-17*held).toFixed(2)}deg)`;
+  lid.style.transform=`rotateY(${(180*(1-f)).toFixed(2)}deg)`;
+  leaf.style.clipPath=inner.style.clipPath=clip;
+  leaf.style.setProperty('--sweep',((Math.cos(a)*1.1-1.6)*50).toFixed(1)+'%');leaf.style.setProperty('--dusk',(.66*clamp(1.12-f*1.25,0,1)).toFixed(3));
+  inner.style.setProperty('--dim',(.62*clamp(1-(f-.35)/.6,0,1)).toFixed(3));$('outer').style.setProperty('--dim',(.42*Math.min(1,f*2)**1.6).toFixed(3));
+  const away=clamp(f/.42,0,1);crate.style.opacity=(1-away).toFixed(3);crate.style.transform=`translateY(${(away*away*46).toFixed(1)}px)`;
+  $('loose').style.opacity=$('shut').style.opacity=clamp((f-.75)/.25,0,1).toFixed(3);
 }
 function swing(to){
-  cancelAnimationFrame(fanim);const end=()=>{fold=to;fv=0;to?opened():closed()};if(calm())return end();
+  cancelAnimationFrame(fanim);const end=()=>{fold=to;if(!to)lay();fv=0;to?opened():closed()};if(calm())return end();
   let then=performance.now();
   const step=now=>{let dt=Math.min(.04,(now-then)/1000);then=now;
-    for(;dt>0;dt-=.008){const h=Math.min(.008,dt);fv+=(-62*(fold-to)-15*fv)*h;fold+=fv*h}
+    for(;dt>0;dt-=.008){const h=Math.min(.008,dt);fv+=(-40*(fold-to)-12.2*fv)*h;fold+=fv*h}
     if(Math.abs(fold-to)<.004&&Math.abs(fv)<.05)return end();
     lay();fanim=requestAnimationFrame(step)};
   fanim=requestAnimationFrame(step);
 }
 function opened(){
-  for(const x of[spread,lid,leaf,inner,$('loose'),$('shut')])x.removeAttribute('style');
+  for(const x of[spread,book,lid,leaf,inner,$('outer'),$('loose'),$('shut')])x.removeAttribute('style');
   const had=crate.contains(document.activeElement);room.classList.add('flat');crate.inert=true;$('pull')?.setAttribute('aria-expanded','true');
   if(had)$('shut').querySelector('[data-back]').focus({preventScroll:true});
   if(thenPlay&&!$('player')?.firstChild)play();thenPlay=false;
 }
 function closed(quiet){
-  cancelAnimationFrame(fanim);const had=jacket.contains(document.activeElement);body.classList.remove('opened');room.classList.remove('flat');crate.inert=false;crate.style.opacity='';
+  cancelAnimationFrame(fanim);const had=jacket.contains(document.activeElement);body.classList.remove('opened');room.classList.remove('flat');crate.inert=false;crate.removeAttribute('style');
   jacket.hidden=true;fold=fv=0;thenPlay=false;$('pull')?.setAttribute('aria-expanded','false');if(quiet)return;
   if(had)$('pull')?.focus({preventScroll:true});measure();putDisc();
 }
@@ -249,9 +259,9 @@ function shut(now){if(!open())return;if(now)return closed(1);if(room.classList.c
 let turn=null;
 jacket.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&room.classList.contains('flat'))turn={id:e.pointerId,x:e.clientX,y:e.clientY,on:false,v:0}});
 jacket.addEventListener('pointermove',e=>{const h=turn;if(!h||h.id!==e.pointerId)return;const dx=e.clientX-h.x,dy=e.clientY-h.y;
-  if(!h.on){if(Math.hypot(dx,dy)<10)return;if(dx<Math.abs(dy)*1.4){turn=null;return}h.on=true;h.x0=h.lx=e.clientX;h.lt=e.timeStamp;try{jacket.setPointerCapture(h.id)}catch{}h.w=leaf.offsetWidth;unlay()}
+  if(!h.on){if(Math.hypot(dx,dy)<10)return;if(dx<Math.abs(dy)*1.4){turn=null;return}h.on=true;h.x0=h.lx=e.clientX;h.lt=e.timeStamp;try{jacket.setPointerCapture(h.id)}catch{}h.w=leaf.offsetWidth*(wide()?1.25:.85);unlay()}
   const dt=e.timeStamp-h.lt;if(dt>0){h.v=h.v*.4+(e.clientX-h.lx)/dt*.6;h.lx=e.clientX;h.lt=e.timeStamp}
-  fold=Math.acos(clamp(Math.max(0,e.clientX-h.x0)/(h.w*.55)-1,-1,1))/Math.PI;lay()});
+  fold=clamp(1-(e.clientX-h.x0)/h.w,0,1);lay()});
 const turned=e=>{const h=turn;if(!h||h.id!==e.pointerId)return;turn=null;if(!h.on)return;dragged=true;setTimeout(()=>{dragged=false},60);const v=e.timeStamp-h.lt>90?0:h.v;swing(e.type==='pointerup'&&v>-.3&&(fold<.67||v>.25)?0:1)};
 jacket.addEventListener('pointerup',turned);jacket.addEventListener('pointercancel',turned);
 jacket.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopPropagation()}},true);
