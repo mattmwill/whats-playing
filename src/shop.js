@@ -52,46 +52,48 @@ setTimeout(()=>sync(false),0);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false)});
 
 /* ---------- The crate ---------- */
-const stage=$('stage'),deck=$('deck'),driver=$('driver'),said=$('said'),notes=$('notes'),room=$('v-room');
+const stage=$('stage'),deck=$('deck'),driver=$('driver'),said=$('said'),room=$('v-room'),crate=$('crate'),jacket=$('jacket'),spread=$('spread'),lid=$('lid'),inner=$('inner'),leaf=$('leaf');
 let list=[],at=0,ctx='',cameBy=null,els=new Map(),disc=null,settleT=0,shown=-1;
 const FRONT=()=>[...DATA.order.map(id=>({id})),{card:{name:'That’s the front crate',note:'Flip back through, try the sections, or duck into the back room.',paper:'#f7f7f2',end:1}}];
 const sectionList=c=>[{card:c},...c.ids.map(id=>({id}))];
 const lookOf=it=>it.id?R.get(it.id).look:WALL;
+const strip=r=>`<div class="obi"><div><b>${esc(r.title)}</b><span>${esc(r.strip||r.artist)}</span></div><div style="flex-direction:column;align-items:center">${r.native?`<em lang="ja">${esc(r.native)}</em>`:''}<em${r.year.length>4?' class="span"':''}>${esc(r.year)}</em></div></div>`;
+const front=r=>`<div class="face" style="background:${r.look.obi}">${svg(r.id,800)}</div>${strip(r)}`;
 function make(i){
   const it=list[i],d=document.createElement('div');d.className='sleeve';
   if(it.id){const r=R.get(it.id),l=r.look;d.style.setProperty('--o',l.obi);d.style.setProperty('--oi',l.obiInk);
-    d.innerHTML=`<div class="face" style="background:${l.obi}">${svg(it.id,800)}</div><div class="obi"><div><b>${esc(r.title)}</b><span>${esc(r.strip||r.artist)}</span></div><div style="flex-direction:column;align-items:center">${r.native?`<em lang="ja">${esc(r.native)}</em>`:''}<em${r.year.length>4?' class="span"':''}>${esc(r.year)}</em></div></div>`;}
-  else d.innerHTML=`<div class="face divider" style="background:${esc(it.card.paper)}"><b>${esc(it.card.name)}</b><span>${esc(it.card.note)}</span></div>`;
+    d.innerHTML=`<div class="back"></div><div class="edge o"></div><div class="edge">${svg(it.id,800)}</div>${front(r)}`}
+  else{d.style.setProperty('--o',it.card.paper);d.innerHTML=`<div class="back" style="left:0"></div><div class="edge"></div><div class="face divider" style="background:${esc(it.card.paper)}"><b>${esc(it.card.name)}</b><span>${esc(it.card.note)}</span></div>`}
   deck.append(d);els.set(i,d);return d;
 }
-let geo={S:300,L:22};const grab=$('grab');
+let geo={S:300,L:22};
 const measure=()=>{const d=els.get(at);if(d)geo={S:d.offsetWidth,L:d.offsetLeft};const tight=!open()&&document.documentElement.scrollHeight-innerHeight>10;room.classList.toggle('tight',tight);driver.style.bottom=innerWidth<960&&!tight?-said.offsetHeight+'px':''};
+const THICK=.032,DOWN=3; // how thick a sleeve is, and how many you've flipped stay in sight
 function pose(p){
-  const{S}=geo,flat=calm();
-  for(const[i,d]of els)if(i<p-1.7||i>p+4.3){d.remove();els.delete(i)}
-  for(let i=Math.max(0,Math.ceil(p-1.6));i<=Math.min(list.length-1,p+4.2);i++){
-    const d=els.get(i)||make(i),k=i-p;let t='',o=1,dark=0,over=false;
-    if(flat){const n=Math.round(k);o=k>-.5?1:0;const s=n>0?1-Math.min(3,n)*.045:1;t=`translateY(${n>0?-Math.min(3,n)*10-S*(1-s):0}px) scale(${s})`}
-    else if(k<0){ // tipped toward you, hinged on the bottom edge, until it's lying on the ones you've already flipped
-      const u=Math.min(1,-k);t=`rotateX(${(-79.5*Math.sin(u*Math.PI/2)).toFixed(2)}deg)`;dark=u*.4;over=u>.965;if(-k>1)o=Math.max(0,1-(-k-1)*2)}
-    else{const n=Math.min(k,3.4),s=1-n*.045;t=`translateY(${(-n*10-S*(1-s)).toFixed(1)}px) scale(${s.toFixed(4)})`;dark=Math.min(1,k)*.3;if(k>3)o=Math.max(0,1-(k-3))}
-    d.style.transform=t;d.style.opacity=o;d.style.zIndex=100-i;d.style.setProperty('--shade',dark.toFixed(3));d.classList.toggle('over',over);d.classList.toggle('front',i===Math.round(p));
+  const{S}=geo,flat=calm(),step=Math.max(10,S*.03);
+  for(const[i,d]of els)if(i<p-DOWN-.6||i>p+4.3){d.remove();els.delete(i)}
+  for(let i=Math.max(0,Math.ceil(p-DOWN-.5));i<=Math.min(list.length-1,p+4.2);i++){
+    const d=els.get(i)||make(i),k=i-p;let t='',o=1,dark=0,z=100-i;
+    if(flat){const n=Math.round(k);o=k>-.5?1:0;const s=n>0?1-Math.min(3,n)*.045:1;t=`translateY(${n>0?-Math.min(3,n)*step-S*(1-s):0}px) scale(${s})`}
+    else if(k<0){ // tipped toward you, hinged on the bottom edge, until it's lying on the ones you've already flipped, edge toward you
+      const u=Math.min(1,-k),under=clamp(-k-1,0,DOWN-1);t=`translateY(${(under*S*THICK*1.12).toFixed(1)}px) rotateX(${(-79.5*Math.sin(u*Math.PI/2)).toFixed(2)}deg)`;dark=u*.4;z=300+i}
+    else{const n=Math.min(k,3.4),s=1-n*.045;t=`translateY(${(-n*step-S*(1-s)).toFixed(1)}px) scale(${s.toFixed(4)})`;dark=Math.min(1,k)*.3;if(k>3)o=Math.max(0,1-(k-3))}
+    d.style.transform=t;d.style.opacity=o;d.style.zIndex=z;d.style.setProperty('--shade',dark.toFixed(3));d.classList.toggle('front',i===Math.round(p));
   }
 }
 function putDisc(){
   const it=list[at];if(disc&&disc.parentNode===els.get(at)&&it?.id){stage.classList.add('playing');return}
   disc?.remove();disc=null;if(!it?.id)return;
   disc=document.createElement('div');disc.className='disc';disc.innerHTML='<u></u>';
-  els.get(at)?.prepend(disc);
+  els.get(at)?.querySelector('.back').after(disc);
   void disc.offsetWidth;stage.classList.add('playing');
 }
 let pos=0,vel=0,anim=0,aim=0,drag=null,dragged=false;
-const last=()=>list.length-1,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),open=()=>body.classList.contains('pulled');
-const handle=()=>{grab.hidden=!drag&&(view!=='room'||!list[at]?.id||room.classList.contains('moving')||open())};
+const last=()=>list.length-1,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),open=()=>body.classList.contains('opened');
 function onFlip(){
   if(view!=='room')return;
   const n=clamp(Math.round(pos),0,last()),off=pos-n;pose(pos);
-  if(Math.abs(pos-shown)>.03&&!room.classList.contains('moving')){room.classList.add('moving');stage.classList.remove('playing','handed');if(open())putBack();handle()}
+  if(Math.abs(pos-shown)>.03&&!room.classList.contains('moving')){room.classList.add('moving');stage.classList.remove('playing','handed');shut(1)}
   if(n!==at){at=n;paintRoom(lookOf(list[at]));speak()}
   said.style.setProperty('--fade',Math.max(0,1-Math.abs(off)*2.4).toFixed(3));said.style.setProperty('--drift',(calm()?0:off*44).toFixed(1)+'px');
 }
@@ -100,7 +102,7 @@ function settle(){
   if(at!==shown){if(shown>=0&&cameBy&&list[at].id!==cameBy.to)cameBy=null;shown=at;
     const id=list[at].id;if(ctx==='front')try{history.replaceState(null,'','#'+(id||''))}catch{}}
   aim=at;said.style.removeProperty('--fade');said.style.removeProperty('--drift');
-  room.classList.remove('moving');putDisc();measure();handle();
+  room.classList.remove('moving');if(!open())putDisc();measure();
 }
 function glide(to){
   aim=to=clamp(to,0,last());cancelAnimationFrame(anim);
@@ -114,61 +116,62 @@ function glide(to){
 }
 const flipTo=glide;
 function openCrate(l,i,c,handed){
-  list=l;ctx=c;at=aim=i;shown=-1;for(const d of els.values())d.remove();els.clear();disc?.remove();disc=null;putBack();
-  stage.classList.remove('playing','handed','held');cancelAnimationFrame(anim);pos=i;vel=0;drag=null;room.classList.remove('moving');
-  paintRoom(lookOf(l[i]));make(i);said.removeAttribute('style');shown=at;speak();measure();pose(i);handle();
+  list=l;ctx=c;at=aim=i;shown=-1;for(const d of els.values())d.remove();els.clear();disc?.remove();disc=null;shut(1);
+  stage.classList.remove('playing','handed');cancelAnimationFrame(anim);pos=i;vel=0;drag=null;room.classList.remove('moving');
+  paintRoom(lookOf(l[i]));make(i);said.removeAttribute('style');shown=at;speak();measure();pose(i);
   if(handed&&!calm()){stage.classList.add('handed');setTimeout(()=>stage.classList.remove('handed'),900)}
   clearTimeout(settleT);settleT=setTimeout(settle,handed?700:350);
 }
-// Your hand on the crate. Down tips the front record toward you, up stands the last one back. Sideways on the paper strip pulls it off.
+// Your hand on the crate. Down tips the front record toward you, up stands the last one back. Left opens the jacket, with the cover under your finger.
 const down=e=>{
-  if(e.button||drag||open())return;const strip=e.currentTarget===grab;
+  if(e.button||drag||open())return;
   cancelAnimationFrame(anim);dragged=false;
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,p:pos,ly:e.clientY,lt:e.timeStamp,v:0,mode:'',strip,o:strip?els.get(at)?.querySelector('.obi'):null};
-  try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,p:pos,ly:e.clientY,lt:e.timeStamp,v:0,mode:''};
+  try{driver.setPointerCapture(e.pointerId)}catch{}
 };
 const move=e=>{const h=drag;if(!h||e.pointerId!==h.id)return;const dx=e.clientX-h.x,dy=e.clientY-h.y;
-  if(!h.mode){if(Math.hypot(dx,dy)<7)return;dragged=true;h.mode=Math.abs(dy)>=Math.abs(dx)*.8?'flip':h.o?'strip':'side';if(h.mode==='strip'){h.o.style.transition='none';stage.classList.add('held')}}
+  if(!h.mode){if(Math.hypot(dx,dy)<7)return;dragged=true;
+    h.mode=Math.abs(dy)>=Math.abs(dx)*.8?'flip':dx<0&&list[at]?.id&&Math.abs(pos-at)<.02?'open':'none';
+    if(h.mode==='open'){ready();h.x0=e.clientX;h.lx=e.clientX;h.reach=Math.max(geo.S*.35,h.x-(stage.getBoundingClientRect().left+geo.L-geo.S*.155))}}
   if(h.mode==='flip'){let v=h.p+dy/(geo.S*.9);if(v<0)v*=.25;if(v>last())v=last()+(v-last())*.25;
     const dt=e.timeStamp-h.lt;if(dt>0){h.v=h.v*.4+(e.clientY-h.ly)/dt/(geo.S*.9)*1000*.6;h.ly=e.clientY;h.lt=e.timeStamp}
     pos=v;onFlip()}
-  else if(h.mode==='strip')h.o.style.transform=`translate(${dx}px,${dy}px) rotate(${clamp((dx-dy)*.03,-7,7).toFixed(2)}deg)`};
-const letGo=e=>{const h=drag;if(!h||e.pointerId!==h.id)return;drag=null;setTimeout(()=>{dragged=false},60);const dx=e.clientX-h.x,dy=e.clientY-h.y,ok=e.type==='pointerup';
+  else if(h.mode==='open'){const dt=e.timeStamp-h.lt;if(dt>0){h.v=h.v*.4+(e.clientX-h.lx)/dt*.6;h.lx=e.clientX;h.lt=e.timeStamp}
+    fold=Math.acos(clamp(1-Math.max(0,h.x0-e.clientX)/h.reach,-1,1))/Math.PI;lay()}};
+const letGo=e=>{const h=drag;if(!h||e.pointerId!==h.id)return;drag=null;setTimeout(()=>{dragged=false},60);const ok=e.type==='pointerup';
   if(h.mode==='flip'){const from=Math.round(h.p),v=e.timeStamp-h.lt>90?0:h.v;vel=v;glide(clamp(!ok?Math.round(pos):v>1?Math.ceil(pos):v<-1?Math.floor(pos):Math.abs(pos-from)>.28?from+Math.sign(pos-from):from,from-1,from+1));return}
-  if(h.mode==='side'){if(ok&&Math.abs(dx)>46)glide(at+(dx<0?1:-1));else glide(Math.round(pos));return}
-  if(h.mode==='strip'){h.o.style.transition='';h.o.style.transform='';setTimeout(()=>drag||stage.classList.remove('held'),650);const far=Math.hypot(dx,dy);
-    if(ok&&far>34){const k=geo.S*1.25/far;h.o.style.setProperty('--ox',(dx*k).toFixed(0)+'px');h.o.style.setProperty('--oy',(dy*k).toFixed(0)+'px');pull()}handle();return}
-  if(pos!==Math.round(pos)){dragged=true;glide(Math.round(pos));return}
-  if(h.strip&&ok)pull();handle()};
-for(const el of[driver,grab]){el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('pointerup',letGo);el.addEventListener('pointercancel',letGo)}
-// Tap the sleeve to open it, the ones peeking over the top to flip on, the edge of the pile at your end to flip back.
+  if(h.mode==='open'){const v=e.timeStamp-h.lt>90?0:h.v;swing(ok&&v<.3&&(fold>.33||v<-.25)?1:0);return}
+  if(pos!==Math.round(pos)){dragged=true;glide(Math.round(pos))}};
+driver.addEventListener('pointerdown',down);driver.addEventListener('pointermove',move);driver.addEventListener('pointerup',letGo);driver.addEventListener('pointercancel',letGo);
+// Tap the sleeve to open it, the ones peeking over the top to flip on, the pile at your end to flip back.
+let thenPlay=false;
 driver.addEventListener('click',e=>{
   if(dragged){dragged=false;return}
-  const it=list[at],d=els.get(at);if(!d||room.classList.contains('moving')||e.clientY>stage.getBoundingClientRect().bottom+8)return;
+  const it=list[at],d=els.get(at);if(!d||open()||room.classList.contains('moving')||e.clientY>stage.getBoundingClientRect().bottom+4)return;
   const b=d.querySelector('.face').getBoundingClientRect();
   if(e.clientY<b.top-2)return flipTo(at+1);
-  if(e.clientY>b.bottom+1&&at>0&&!open())return flipTo(at-1);
-  if(it.id&&e.clientX>b.right+4&&R.get(it.id).hear.apple){if(!body.classList.contains('pulled'))pull();if(!$('player').firstChild)setTimeout(play,260);return} // tap the disc to put it on
-  it.id?togglePull():it.card.end?0:flipTo(at+1);
+  if(e.clientY>b.bottom+1)return at>0?flipTo(at-1):0;
+  if(it.id&&e.clientX>b.right+4&&R.get(it.id).hear.apple)thenPlay=true; // tap the disc to put it on
+  it.id?pull():it.card.end?0:flipTo(at+1);
 });
 let rolled=0,rest=0;
 room.addEventListener('wheel',e=>{if(open()||room.classList.contains('tight')&&!stage.contains(e.target))return;e.preventDefault();
   const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX,now=e.timeStamp;if(now<rest||Math.abs(d)<4)return;rolled=Math.sign(d)===Math.sign(rolled)?rolled+d:d;
   if(Math.abs(rolled)>44){flipTo(aim+Math.sign(rolled));rolled=0;rest=now+380}},{passive:false});
 document.addEventListener('touchstart',()=>{},{passive:true}); // iPhones only show the pressed look if something is listening
-addEventListener('resize',()=>{if(view==='room'){measure();pose(pos)}});
+addEventListener('resize',()=>{if(view==='room'){measure();pose(pos);if(open())seat()}});
 addEventListener('keydown',e=>{if(view!=='room'||e.metaKey||e.ctrlKey||e.altKey||/INPUT/.test(e.target.tagName))return;
-  const up=e.key==='ArrowUp',dn=e.key==='ArrowDown';if((up||dn)&&open())return;if(dn||e.key==='ArrowRight'){e.preventDefault();flipTo(aim+1)}if(up||e.key==='ArrowLeft'){e.preventDefault();flipTo(aim-1)}});
+  const up=e.key==='ArrowUp',dn=e.key==='ArrowDown';if(e.key==='Escape'&&open()){shut();return}if(open())return;if(dn||e.key==='ArrowRight'){e.preventDefault();flipTo(aim+1)}if(up||e.key==='ArrowLeft'){e.preventDefault();flipTo(aim-1)}});
 
 const setKeep=(b,id)=>{const on=shelf.kept.has(id);b.textContent=on?'Kept':'Keep';b.setAttribute('aria-pressed',on);b.classList.toggle('full',on)};
 const arrows=()=>`<button type="button" class="flip b" data-flip="-1" aria-label="Flip back"${at<1?' disabled':''}><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button type="button" class="flip" data-flip="1" aria-label="Flip on"${at>=list.length-1?' disabled':''}><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>`;
 function speak(){
-  const it=list[at],f=document.activeElement?.dataset?.flip,refocus=()=>f&&said.querySelector(`[data-flip="${f}"]:not(:disabled)`)?.focus({preventScroll:true});notes.innerHTML='';
+  const it=list[at],f=document.activeElement?.dataset?.flip,refocus=()=>f&&said.querySelector(`[data-flip="${f}"]:not(:disabled)`)?.focus({preventScroll:true});clearOut();
   if(!it.id){const c=it.card;said.innerHTML=c.end?`<h1 class="line">Nothing else out here just now.</h1><div class="do"><a class="btn full" href="#sections">Sections</a><a class="btn" href="#back-room">Back room</a>${arrows()}</div>`
       :`<h1 class="sr">${esc(c.name)}. ${esc(c.note)}</h1><p class="line">First up, ${esc(R.get(list[1].id).title)} by ${esc(R.get(list[1].id).artist)}.</p><div class="do"><button type="button" class="btn full" data-flip="1">Flip through</button><a class="btn" href="#sections">Other sections</a></div>`;return}
   const r=R.get(it.id);
   said.innerHTML=`${cameBy&&cameBy.to===r.id?`<a class="by hand" href="#${cameBy.from}">From ${esc(R.get(cameBy.from).title)}, by way of ${esc(cameBy.why)}</a>`:''}<p class="line">${esc(r.line)}</p><h1 class="who"><b>${esc(r.title)}</b> by ${esc(r.artist)}</h1>
-  <div class="do"><button type="button" class="btn full" id="pull" aria-expanded="false" aria-controls="notes">Tell me about it</button><button type="button" class="btn keep" id="keep" data-id="${r.id}"></button>${arrows()}</div>`;
+  <div class="do"><button type="button" class="btn full" id="pull" aria-expanded="false" aria-controls="jacket">Open it up</button><button type="button" class="btn keep" id="keep" data-id="${r.id}"></button>${arrows()}</div>`;
   setKeep($('keep'),r.id);refocus();
 }
 const link=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
@@ -180,29 +183,81 @@ function writeNotes(r){
    ['What should I listen for on a good system?',`<p>${esc(r.system)}</p>`],
    ['When would I put it on?',`<p>${esc(r.when)}</p>`],
    ['Which one do I buy, and for how much?',`<p class="price">${esc(b.fair)}</p><p><b>${esc(b.status)}.</b> ${esc(b.look)}</p><p>${esc(b.more)}</p>${b.unsure?`<p><b>Not sure:</b> ${esc(b.unsure)}</p>`:''}<p>${b.shop?link(b.shop.url,'See it at '+b.shop.name)+'<br>':''}<small>Prices checked ${day(b.checked)}. They move.</small></p>`]];
-  notes.innerHTML=`<div class="band" id="band"><h2>${esc(r.title)}</h2><p class="artist">${esc(r.artist)}${r.native?` <span lang="ja">${esc(r.native)}</span>`:''}</p>
+  const band=document.createElement('div');band.className='band';band.id='band';
+  band.innerHTML=`<h2>${esc(r.title)}</h2><p class="artist">${esc(r.artist)}${r.native?` <span lang="ja">${esc(r.native)}</span>`:''}</p>
    <dl><dt>Made</dt><dd>${esc(r.year)}</dd><dt>Look for</dt><dd>${esc(r.label)}, ${esc(r.cat)}</dd><dt>Sent by</dt>${r.led.map(l=>`<dd>${link(l.url,l.who)}<small>${esc(l.said)}</small></dd>`).join('')}</dl>
-   ${h.apple?`<div class="play"><button type="button" class="btn" id="play" aria-expanded="false">Play it here</button><a class="btn" href="${esc(h.apple)}" target="_blank" rel="noopener">Open in Apple Music</a></div><div class="player" id="player"></div>${h.note?`<p class="aside">${esc(h.note)}</p>`:''}`:`<p class="aside"><b>${esc(h.none)}</b></p>${h.alt?`<p class="aside">${esc(h.alt.why)} ${link(h.alt.url,h.alt.name)}</p>`:''}`}</div>
-  <div class="told"><p>${esc(r.sound)}</p><ul class="ask">${q.map(([t,a],i)=>`<li><button type="button" aria-expanded="false" aria-controls="a${i}">${t}</button><div class="fold" id="a${i}"><div>${a}</div></div></li>`).join('')}</ul></div>
-  <div class="on"><h3 class="hand">If that’s doing it for you</h3>${r.to.map(([to,why,t])=>{const o=R.get(to);return`<a href="#${to}" data-from="${r.id}" data-why="${esc(why)}"><span class="mini">${svg(to)}</span><span>${esc(t)}<b>${esc(o.title)}, ${esc(o.artist)}</b></span></a>`}).join('')}</div>
-  ${slip(r.id)}<div class="again"><button type="button" class="btn keep" data-id="${r.id}"></button><button type="button" class="btn" data-back>Put it back</button></div><p class="dates">On the shelves since ${day(r.added)}.</p>`;
-  setKeep(notes.querySelector('.keep'),r.id);
+   ${h.apple?`<div class="play"><button type="button" class="btn" id="play" aria-expanded="false">Play it here</button><a class="btn" href="${esc(h.apple)}" target="_blank" rel="noopener">Open in Apple Music</a></div><div class="player" id="player"></div>${h.note?`<p class="aside">${esc(h.note)}</p>`:''}`:`<p class="aside"><b>${esc(h.none)}</b></p>${h.alt?`<p class="aside">${esc(h.alt.why)} ${link(h.alt.url,h.alt.name)}</p>`:''}`}`;
+  leaf.innerHTML=`<div class="told"><p>${esc(r.sound)}</p><ul class="ask">${q.map(([t,a],i)=>`<li><button type="button" aria-expanded="false" aria-controls="a${i}">${t}</button><div class="fold" id="a${i}"><div>${a}</div></div></li>`).join('')}</ul></div>`;
+  inner.innerHTML='';leaf.prepend(band);seat();
+  $('outer').innerHTML=`<div style="--o:${r.look.obi};--oi:${r.look.obiInk}">${front(r)}</div>`;
+  $('loose').innerHTML=`<div class="on"><h3 class="hand">If that’s doing it for you</h3>${r.to.map(([to,why,t])=>{const o=R.get(to);return`<a href="#${to}" data-from="${r.id}" data-why="${esc(why)}"><span class="mini">${svg(to)}</span><span>${esc(t)}<b>${esc(o.title)}, ${esc(o.artist)}</b></span></a>`}).join('')}</div>${slip(r.id)}<p class="dates">On the shelves since ${day(r.added)}.</p>`;
+  $('shut').innerHTML=`<button type="button" class="btn full" data-back>Close it up</button><button type="button" class="btn keep" data-id="${r.id}"></button>`;
+  setKeep($('shut').querySelector('.keep'),r.id);jacket.dataset.id=r.id;
 }
 function play(){
   const p=$('player'),b=$('play'),r=R.get(list[at].id);if(!p)return;const on=!p.firstChild;
   p.innerHTML=on?`<iframe title="${esc(r.title)} on Apple Music" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="${esc(r.hear.apple.replace('https://music.','https://embed.music.'))}?theme=light"></iframe><p class="aside">Whole songs if you’re signed in to Apple Music here, short previews if not.</p>`:'';
   b.textContent=on?'Take it off':'Play it here';b.setAttribute('aria-expanded',on);
-  if(on)setTimeout(()=>b.scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'}),60);
+  if(on)setTimeout(()=>p.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'}),60);
 }
-function togglePull(){body.classList.contains('pulled')?putBack(1):pull()}
-function pull(){
-  const r=R.get(list[at].id);if(!r)return;writeNotes(r);body.classList.add('pulled');handle();const b=$('pull');if(b){b.textContent='Put it back';b.setAttribute('aria-expanded','true')}
-  if(innerWidth<960)setTimeout(()=>{const y=$('band')?.getBoundingClientRect().top;if(y>innerHeight*.45)scrollBy({top:y-innerHeight*.4,behavior:calm()?'auto':'smooth'})},180);
+// Opening the jacket. fold runs from 0, shut in the crate, to 1, lying open. A finger or a spring moves it.
+let fold=0,fv=0,fanim=0,from=null,lift=0;
+const wide=()=>matchMedia('(min-width:700px)').matches;
+const seat=()=>{const b=$('band'),home=wide()?inner:leaf;if(b&&b.parentNode!==home)home.prepend(b)}; // credits go inside the cover if there are two sides to read, on top if there's one
+const clearOut=()=>{delete jacket.dataset.id;for(const i of['inner','outer','leaf','loose','shut'])$(i).innerHTML=''};
+function survey(){ // where the shut sleeve stands and where the open jacket lies, so one can become the other
+  spread.style.transform='none';const a=els.get(at).querySelector('.face').getBoundingClientRect(),b=leaf.getBoundingClientRect();
+  from={x:a.left-a.width*.155-b.left,y:a.top-b.top,k:a.width*1.155/b.width,extra:Math.max(0,b.height-b.width/1.155)};
 }
-function putBack(up){body.classList.remove('pulled');handle();const b=$('pull');if(b){b.textContent='Tell me about it';b.setAttribute('aria-expanded','false')}if(up)scrollTo({top:0,behavior:calm()?'auto':'smooth'})}
+function ready(){
+  const r=R.get(list[at].id);if(!r||open())return!!r;
+  if(jacket.dataset.id!==r.id)writeNotes(r);scrollTo(0,0);jacket.hidden=false;body.classList.add('opened');stage.classList.remove('playing','handed');
+  cancelAnimationFrame(fanim);fold=fv=lift=0;survey();lay();return true;
+}
+function lay(){
+  const f=clamp(fold,0,1),q=f*f*(3-2*f),up=lift*clamp((f-.62)/.38,0,1)**2,c=from.extra*(1-clamp((f-.5)/.5,0,1)),clip=c>.5?`inset(-30px -30px ${c.toFixed(1)}px -30px)`:'';
+  spread.style.transform=`translate(${(from.x*(1-q)).toFixed(2)}px,${(from.y*(1-q)-up).toFixed(2)}px) scale(${(1+(from.k-1)*(1-q)).toFixed(4)})`;
+  lid.style.transform=`rotateY(${(180*(1-fold)).toFixed(2)}deg)`;leaf.style.clipPath=inner.style.clipPath=clip;
+  crate.style.opacity=(1-f*1.7).toFixed(3);$('loose').style.opacity=$('shut').style.opacity=clamp((f-.7)/.3,0,1).toFixed(3);
+}
+function swing(to){
+  cancelAnimationFrame(fanim);const end=()=>{fold=to;fv=0;to?opened():closed()};if(calm())return end();
+  let then=performance.now();
+  const step=now=>{let dt=Math.min(.04,(now-then)/1000);then=now;
+    for(;dt>0;dt-=.008){const h=Math.min(.008,dt);fv+=(-62*(fold-to)-15*fv)*h;fold+=fv*h}
+    if(Math.abs(fold-to)<.004&&Math.abs(fv)<.05)return end();
+    lay();fanim=requestAnimationFrame(step)};
+  fanim=requestAnimationFrame(step);
+}
+function opened(){
+  for(const x of[spread,lid,leaf,inner,$('loose'),$('shut')])x.removeAttribute('style');
+  const had=crate.contains(document.activeElement);room.classList.add('flat');crate.inert=true;$('pull')?.setAttribute('aria-expanded','true');
+  if(had)$('shut').querySelector('[data-back]').focus({preventScroll:true});
+  if(thenPlay&&!$('player')?.firstChild)play();thenPlay=false;
+}
+function closed(quiet){
+  cancelAnimationFrame(fanim);const had=jacket.contains(document.activeElement);body.classList.remove('opened');room.classList.remove('flat');crate.inert=false;crate.style.opacity='';
+  jacket.hidden=true;fold=fv=0;thenPlay=false;$('pull')?.setAttribute('aria-expanded','false');if(quiet)return;
+  if(had)$('pull')?.focus({preventScroll:true});measure();putDisc();
+}
+function pull(){if(ready())swing(1)}
+function unlay(){ // lift the open jacket off the table without it jumping
+  lift=scrollY;room.classList.remove('flat');crate.inert=false;scrollTo(0,0);survey();fold=1;fv=0;lay();
+}
+function shut(now){if(!open())return;if(now)return closed(1);if(room.classList.contains('flat'))unlay();swing(0)}
+// Swipe right across the open jacket to close it.
+let turn=null;
+jacket.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&room.classList.contains('flat'))turn={id:e.pointerId,x:e.clientX,y:e.clientY,on:false,v:0}});
+jacket.addEventListener('pointermove',e=>{const h=turn;if(!h||h.id!==e.pointerId)return;const dx=e.clientX-h.x,dy=e.clientY-h.y;
+  if(!h.on){if(Math.hypot(dx,dy)<10)return;if(dx<Math.abs(dy)*1.4){turn=null;return}h.on=true;h.x0=h.lx=e.clientX;h.lt=e.timeStamp;try{jacket.setPointerCapture(h.id)}catch{}h.w=leaf.offsetWidth;unlay()}
+  const dt=e.timeStamp-h.lt;if(dt>0){h.v=h.v*.4+(e.clientX-h.lx)/dt*.6;h.lx=e.clientX;h.lt=e.timeStamp}
+  fold=Math.acos(clamp(Math.max(0,e.clientX-h.x0)/(h.w*.55)-1,-1,1))/Math.PI;lay()});
+const turned=e=>{const h=turn;if(!h||h.id!==e.pointerId)return;turn=null;if(!h.on)return;dragged=true;setTimeout(()=>{dragged=false},60);const v=e.timeStamp-h.lt>90?0:h.v;swing(e.type==='pointerup'&&v>-.3&&(fold<.67||v>.25)?0:1)};
+jacket.addEventListener('pointerup',turned);jacket.addEventListener('pointercancel',turned);
+jacket.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopPropagation()}},true);
 room.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b||b.closest('#driver'))return;
-  if(b.id==='pull')togglePull();else if(b.id==='play')play();else if(b.dataset.id){toggleKeep(b.dataset.id);b.classList.remove('stamp');void b.offsetWidth;b.classList.add('stamp')}else if(b.dataset.flip)flipTo(aim+ +b.dataset.flip);else if('back' in b.dataset)putBack(1);
+  if(b.id==='pull')pull();else if(b.id==='play')play();else if(b.dataset.id){toggleKeep(b.dataset.id);b.classList.remove('stamp');void b.offsetWidth;b.classList.add('stamp')}else if(b.dataset.flip)flipTo(aim+ +b.dataset.flip);else if('back' in b.dataset)shut();
   else if(b.dataset.from)cameBy={from:b.dataset.from,why:b.dataset.why,to:b.hash.slice(1)};
   else if(b.closest('.ask')){const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);b.nextElementSibling.classList.toggle('open',on)}
 });
@@ -247,7 +302,7 @@ $('find-open').addEventListener('click',()=>{const f=$('find-box');f.hidden=!f.h
 
 /* ---------- Walking around ---------- */
 const VIEWS=['room','sections','shelf','back-room','noticeboard','at-a-shop'];
-function show(v){view=v;for(const i of VIEWS)$('v-'+i).hidden=i!==v;body.classList.toggle('shopmode',v==='at-a-shop');if(v!=='room'){putBack();paintRoom(v==='back-room'?{room:'#c2a273',ink:'#241a0c'}:WALL)}
+function show(v){view=v;for(const i of VIEWS)$('v-'+i).hidden=i!==v;body.classList.toggle('shopmode',v==='at-a-shop');if(v!=='room'){shut(1);paintRoom(v==='back-room'?{room:'#c2a273',ink:'#241a0c'}:WALL)}
   document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v||(a.dataset.v==='sections'&&(v==='back-room'||(v==='room'&&ctx.startsWith('section-'))))||0?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(v==='room'&&ctx.startsWith('section-'))document.querySelector('.tabs [data-v=room]').removeAttribute('aria-current')}
 function whatsOn(){ // something different is on each time you walk in
@@ -266,6 +321,4 @@ const badge=()=>{const f=$('nl-badge-frame'),h=f&&f.getBoundingClientRect().heig
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(!a)return;e.preventDefault();if(location.hash)location.hash='';else route()});
 document.addEventListener('visibilitychange',()=>stage.classList.toggle('playing',!document.hidden&&view==='room'&&!!disc));
-window.claude?.hot?.snapshot?.(()=>({q:$('find-name').value,hash:location.hash,pulled:body.classList.contains('pulled')}));
-const start=s=>{if(s?.hash&&!location.hash)try{history.replaceState(null,'',s.hash)}catch{}route();if(s?.q){$('find-box').hidden=false;$('find-name').value=s.q;find()}if(s?.pulled&&view==='room')pull()};
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+route();
