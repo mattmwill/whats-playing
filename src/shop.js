@@ -183,20 +183,20 @@ const sourced=p=>`<ol class="sources">${p.sources.map(s=>`<li>${link(s.url,s.nam
 const link=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 const slip=id=>{const b=DATA.back.find(x=>x.title===DATA.tucked[id]);return b?`<aside class="slip"><h3 class="hand">Tucked behind this one</h3><p>${esc(b.title)}${b.artist!==b.title?', '+esc(b.artist):''}. ${esc(b.why)}</p><small>From the back room, so I haven’t fully researched it.</small>${link(b.url,'Seen at '+b.where)}</aside>`:''};
 function writeNotes(r){
-  const b=r.buy,h=r.hear,q=[
-   ...(r.placard?[]:[['The story',`<p>${esc(r.why)}</p>`]]),
-   ['Where to start',`<p>${esc(r.start)}</p>`],
-   ['On a good system',`<p>${esc(r.system)}</p>`],
-   ['Buying a copy',`<p class="price">${esc(b.fair)}</p><p><b>${esc(b.status)}.</b> ${esc(b.look)}</p><p>${esc(b.more)}</p>${b.unsure?`<p><b>Not sure:</b> ${esc(b.unsure)}</p>`:''}<p>${b.shop?link(b.shop.url,'See it at '+b.shop.name)+'<br>':''}<small>Prices checked ${day(b.checked)}. They move.</small></p>`],...(r.placard?[['Where this comes from',sourced(r.placard)]]:[])];
+  const b=r.buy,h=r.hear,p=r.placard,who=(r.players||[]).map(([w,i])=>`<b>${rich(w)}</b>${i?' '+rich(i):''}`).join(', ');
   const band=document.createElement('div');band.className='band';band.id='band';
   band.innerHTML=`<h2>${esc(r.title)}</h2><p class="artist">${esc(r.artist)}${r.native?` <span lang="ja">${esc(r.native)}</span>`:''}</p>
-   <dl><dt>Made</dt><dd>${esc(r.year)}</dd><dt>Look for</dt><dd>${esc(r.label)}, ${esc(r.cat)}</dd>${r.players?`<dt>Playing</dt>${r.players.map(([w,i])=>`<dd class="plays">${rich(w)} <small>${rich(i)}</small></dd>`).join('')}`:''}<dt>Sent by</dt>${r.led.map(l=>`<dd>${link(l.url,l.who)}<small>${esc(l.said)}</small></dd>`).join('')}</dl>
-   ${h.apple?`<div class="play"><button type="button" class="btn" id="play" aria-expanded="false">Play it here</button><a class="btn" href="${esc(h.apple)}" target="_blank" rel="noopener">Open in Apple Music</a></div><div class="player" id="player"></div>${h.note?`<p class="aside">${esc(h.note)}</p>`:''}`:`<p class="aside"><b>${esc(h.none)}</b></p>${h.alt?`<p class="aside">${esc(h.alt.why)} ${link(h.alt.url,h.alt.name)}</p>`:''}`}`;
-  leaf.innerHTML=`<div class="told"><p>${esc(r.sound)}</p>${r.placard?placard(r.placard):''}<ul class="ask">${q.map(([t,a],i)=>`<li><button type="button" aria-expanded="false" aria-controls="a${i}">${t}</button><div class="fold" id="a${i}"><div>${a}</div></div></li>`).join('')}</ul></div>`;
-  inner.innerHTML='';leaf.prepend(band);seat();
+   <dl id="credits"><dt>${p?'Recorded':'Made'}</dt><dd>${esc(p?p.made.t:r.year)}</dd>${who?`<dt>Playing</dt><dd class="plays">${who}</dd>`:''}<dt class="led">Sent by</dt><dd class="led">${r.led.map(l=>link(l.url,l.who)).join(', ')}</dd></dl>
+   ${h.apple?`<div class="play"><button type="button" class="btn" id="play" aria-expanded="false">Play it here</button><a class="btn" href="${esc(h.apple)}" target="_blank" rel="noopener">Apple Music</a></div><div class="player" id="player"></div>`:`<p class="aside"><b>${esc(h.none)}</b>${h.alt?` ${esc(h.alt.why)} ${link(h.alt.url,h.alt.name)}.`:''}</p>`}`;
+  // The sleeve never grows: one short paragraph inside, and the practical things on the back.
+  leaf.innerHTML=`<div class="told">${p?p.text.map(x=>`<p>${rich(x.t)}</p>`).join(''):`<p>${esc(r.why)}</p>`}</div><div class="art2" style="--o:${r.look.obi};--oi:${r.look.obiInk}">${front(r)}</div>`;
+  const back=document.createElement('div');back.className='back2';back.id='back2';
+  back.innerHTML=`<h3>Start with</h3><p>${esc(r.start)}</p><h3>Buying a copy</h3><p><b>${esc(b.fair)}.</b> ${esc(b.status)}. ${esc(b.look)}</p><p>${b.unsure?`${esc(b.unsure)} `:''}${b.shop?link(b.shop.url,'See it at '+b.shop.name)+'. ':''}Checked ${day(b.checked)}.</p>
+   <h3>Where this comes from</h3><p>${[...r.led.map(l=>[l.url,l.who]),...(p?p.sources.map(s=>[s.url,s.name]):[])].map(x=>link(...x)).join(', ')}</p>`;
+  inner.innerHTML='';leaf.prepend(band,back);over(false,true);seat();
   $('outer').innerHTML=`<div style="--o:${r.look.obi};--oi:${r.look.obiInk}">${front(r)}</div>`;
   $('loose').innerHTML=`<div class="on"><h3 class="hand">If you like this one</h3>${r.to.map(([to,why,t])=>{const o=R.get(to);return`<a href="#${to}" data-from="${r.id}" data-why="${esc(why)}"><span class="mini">${svg(to)}</span><span>${esc(t)}<b>${esc(o.title)}, ${esc(o.artist)}</b></span></a>`}).join('')}</div>${slip(r.id)}<p class="dates">On the shelves since ${day(r.added)}.</p>`;
-  $('shut').innerHTML=`<button type="button" class="btn full" data-back>Close it up</button><button type="button" class="btn keep" data-id="${r.id}"></button>`;
+  $('shut').innerHTML=`<button type="button" class="btn full" data-back>Close it up</button><button type="button" class="btn" id="turn">Turn it over</button><button type="button" class="btn keep" data-id="${r.id}"></button>`;
   setKeep($('shut').querySelector('.keep'),r.id);jacket.dataset.id=r.id;
 }
 function play(){
@@ -208,7 +208,15 @@ function play(){
 // Opening the jacket. fold runs from 0, shut in the crate, to 1, lying open. A finger or a spring moves it.
 let fold=0,fv=0,fanim=0,from=null,lift=0;
 const wide=()=>matchMedia('(min-width:700px)').matches;
-const seat=()=>{const b=$('band'),home=wide()?inner:leaf;if(b&&b.parentNode!==home)home.prepend(b)}; // credits go inside the cover if there are two sides to read, on top if there's one
+const seat=()=>{const b=$('band'),home=wide()?inner:leaf;if(!b)return;if(b.parentNode!==home)home.prepend(b,$('back2'));const c=$('credits');wide()?b.querySelector('.artist').after(c):leaf.querySelector('.told').append(c)};
+// Turn the open sleeve over to read the back, and over again to come back inside.
+let turning=null;
+function over(on,now){
+  const set=()=>{room.classList.toggle('over',on);const b=$('turn');if(b)b.textContent=on?'Back inside':'Turn it over'};
+  turning?.cancel();turning=null;if(now||calm()||room.classList.contains('over')===on)return set();
+  const d=on?-1:1;turning=book.animate([{transform:'rotateY(0)'},{transform:`rotateY(${90*d}deg)`}],{duration:230,easing:'cubic-bezier(.5,0,.9,.5)'});
+  turning.onfinish=()=>{set();turning=book.animate([{transform:`rotateY(${-90*d}deg)`},{transform:'rotateY(0)'}],{duration:330,easing:'cubic-bezier(.1,.6,.3,1)'});turning.onfinish=()=>{turning=null}};
+} // credits go inside the cover if there are two sides to read, on top if there's one
 const clearOut=()=>{delete jacket.dataset.id;for(const i of['inner','outer','leaf','loose','shut'])$(i).innerHTML=''};
 function survey(){ // where the shut sleeve stands and where the open jacket lies, so one can become the other
   for(const x of[spread,book,lid,leaf])x.style.transform='none';crate.style.transform='';
@@ -257,7 +265,7 @@ function closed(quiet){
 }
 function pull(){if(ready())swing(1)}
 function unlay(){ // lift the open jacket off the table without it jumping
-  lift=scrollY;room.classList.remove('flat');crate.inert=false;scrollTo(0,0);survey();fold=1;fv=0;lay();
+  over(false,true);  lift=scrollY;room.classList.remove('flat');crate.inert=false;scrollTo(0,0);survey();fold=1;fv=0;lay();
 }
 function shut(now){if(!open())return;if(now)return closed(1);if(room.classList.contains('flat'))unlay();swing(0)}
 // Swipe right across the open jacket to close it.
@@ -272,9 +280,8 @@ jacket.addEventListener('pointerup',turned);jacket.addEventListener('pointercanc
 jacket.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopPropagation()}},true);
 room.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b||b.closest('#driver'))return;
-  if(b.id==='pull')pull();else if(b.id==='play')play();else if(b.dataset.id){toggleKeep(b.dataset.id);b.classList.remove('stamp');void b.offsetWidth;b.classList.add('stamp')}else if(b.dataset.flip)flipTo(aim+ +b.dataset.flip);else if('back' in b.dataset)shut();
+  if(b.id==='pull')pull();else if(b.id==='turn')over(!room.classList.contains('over'));else if(b.id==='play')play();else if(b.dataset.id){toggleKeep(b.dataset.id);b.classList.remove('stamp');void b.offsetWidth;b.classList.add('stamp')}else if(b.dataset.flip)flipTo(aim+ +b.dataset.flip);else if('back' in b.dataset)shut();
   else if(b.dataset.from)cameBy={from:b.dataset.from,why:b.dataset.why,to:b.hash.slice(1)};
-  else if(b.closest('.ask')){const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);b.nextElementSibling.classList.toggle('open',on)}
 });
 
 /* ---------- The rest of the shop ---------- */
@@ -284,7 +291,7 @@ let insideOf=null;
 function drawName(n){
   const r=insideOf&&R.get(insideOf);
   $('v-name').innerHTML=`${r?`<a class="by hand" href="#${r.id}">Back to ${esc(r.title)}</a>`:''}<h1>${esc(n.name)}</h1><p class="lead">${esc(n.what)}</p><div class="who2"><div>${placard(n)}</div>
-  <div class="with"><h2>${n.seen.length>2?'These records':'Both records'}</h2>${n.seen.map(([w,role])=>{if(typeof w==='string'){const o=R.get(w);return`<a href="#${w}"><span class="mini">${svg(w,300)}</span><span>${esc(role)}<b>${esc(o.title)}, ${esc(o.artist)}</b></span></a>`}
+  <div class="with"><h2>${['The record','Both records'][n.seen.length-1]||'These records'}</h2>${n.seen.map(([w,role])=>{if(typeof w==='string'){const o=R.get(w);return`<a href="#${w}"><span class="mini">${svg(w,300)}</span><span>${esc(role)}<b>${esc(o.title)}, ${esc(o.artist)}</b></span></a>`}
     const b=DATA.back.find(x=>x.title===w.back);return`<a href="${esc(b.url)}" target="_blank" rel="noopener"><span class="mini none">Back room</span><span>${esc(role)}<b>${esc(b.title)}, ${esc(b.artist)}</b><small>Not fully researched. Seen at ${esc(b.where)}.</small></span></a>`}).join('')}</div>
   <div class="srcs"><h2>Where this comes from</h2>${sourced(n)}</div></div>`;
 }
@@ -319,7 +326,7 @@ $('v-at-a-shop').addEventListener('click',e=>{const b=e.target.closest('button')
   else{openRow=openRow===b.dataset.row?'':b.dataset.row;drawAtShop();scrollTo(0,y);document.querySelector(`[data-row=${b.dataset.row}]`).focus({preventScroll:true})}});
 
 const plain=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').toLowerCase();
-const INDEX=[...DATA.records.map(r=>({t:plain([r.artist,r.title,r.label,r.native||'',...r.names,...(r.players||[]).map(p=>p[0]),r.sound,r.why||'',r.system].join(' ')),h:'#'+r.id,a:r.title,b:r.artist})),...DATA.people.map(n=>({t:plain(n.name+' '+n.what),h:'#name-'+n.id,a:n.name,b:n.what})),...DATA.back.map(b=>({t:plain(b.artist+' '+b.title),h:'#back-room',a:b.title,b:b.artist+', in the back room'}))];
+const INDEX=[...DATA.records.map(r=>({t:plain([r.artist,r.title,r.label,r.native||'',...r.names,...(r.players||[]).map(p=>p[0]),r.sound,r.why||''].join(' ')),h:'#'+r.id,a:r.title,b:r.artist})),...DATA.people.map(n=>({t:plain(n.name+' '+n.what),h:'#name-'+n.id,a:n.name,b:n.what})),...DATA.back.map(b=>({t:plain(b.artist+' '+b.title),h:'#back-room',a:b.title,b:b.artist+', in the back room'}))];
 const find=()=>{const q=plain($('find-name').value.trim());$('found').innerHTML=q.length<2?'':(INDEX.filter(x=>x.t.includes(q)).slice(0,8).map(x=>`<li><a href="${x.h}"><b>${esc(x.a)}</b><span>${esc(x.b)}</span></a></li>`).join('')||'<li style="padding:12px 0">Not here yet.</li>')};
 $('find-name').addEventListener('input',find);
 $('find-open').addEventListener('click',()=>{const f=$('find-box');f.hidden=!f.hidden;$('find-open').setAttribute('aria-expanded',!f.hidden);if(!f.hidden){$('find-name').focus({preventScroll:true});$('find-open').scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'})}});

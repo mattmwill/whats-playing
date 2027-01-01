@@ -125,7 +125,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <style>
 /* The jacket, opened on its spine and seen as if you're holding it. --W is one side of it, --J its height when shut. The lid is the front cover: art outside, print inside. It swings toward you, over the leaf, and the light gets in as it goes. */
-.jacket{--W:calc(100vw - 26px);--J:calc(var(--W)/1.155);--b:calc(var(--W)*.016);--paper:color-mix(in srgb,var(--room) 9%,#fff);position:relative;z-index:52;padding-top:4px;touch-action:pan-y}
+.jacket{--W:calc(100vw - 26px);--J:calc(var(--W)/1.155);--H:max(var(--J),clamp(456px,calc(100svh - 52px - var(--lip) - 90px),540px));--b:calc(var(--W)*.016);--paper:color-mix(in srgb,var(--room) 9%,#fff);position:relative;z-index:52;padding-top:4px;touch-action:pan-y}
 .spread{position:relative;width:var(--W);margin-left:14px;perspective:calc(var(--W)*3.2);perspective-origin:50% calc(var(--J)*.3);transform-origin:0 0}
 .book{position:relative;transform-style:preserve-3d;transform-origin:50% calc(var(--J)*.5)}
 .lid{position:absolute;right:100%;top:0;z-index:2;width:var(--W);height:var(--J);transform-origin:100% 50%;transform-style:preserve-3d}
@@ -134,7 +134,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .outer>div{position:absolute;right:0;top:0;width:var(--J);height:var(--J)}
 .inner::after,.outer::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none}
 .rim{position:absolute;left:0;top:0;width:var(--b);height:var(--J);background:linear-gradient(90deg,#fff,#cfcbc0);transform-origin:0 50%;transform:rotateY(90deg)}
-.leaf{position:relative;z-index:1;overflow:hidden;min-height:var(--J);background:linear-gradient(90deg,rgb(0 0 0/.24),transparent 5%),var(--paper);--ink:#1c1b19;color:var(--ink);border-radius:0 2px 2px 0;box-shadow:0 0 0 1px rgb(0 0 0/.1),0 22px 24px -18px rgb(0 0 0/.55);transform-origin:0 50%}
+.leaf{position:relative;z-index:1;overflow:hidden;min-height:var(--H);background:linear-gradient(90deg,rgb(0 0 0/.24),transparent 5%),var(--paper);--ink:#1c1b19;color:var(--ink);border-radius:0 2px 2px 0;box-shadow:0 0 0 1px rgb(0 0 0/.1),0 22px 24px -18px rgb(0 0 0/.55);transform-origin:0 50%}
 .leaf::after{content:"";position:absolute;top:0;bottom:0;left:0;width:200%;background:linear-gradient(90deg,#000 0 52%,rgb(0 0 0/.55) 74%,rgb(0 0 0/.16) 90%,transparent);opacity:var(--dusk,0);transform:translateX(var(--sweep,-100%));pointer-events:none}
 .flat .leaf::after,.flat .inner::after{display:none}
 .opened .crate{position:absolute;top:0;left:0;right:0}
@@ -144,12 +144,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .shut{position:sticky;bottom:calc(var(--lip) - 6px);z-index:3;display:flex;gap:8px;margin-top:26px;padding:10px 22px 20px;background:var(--room);box-shadow:0 -1px 0 color-mix(in srgb,var(--ink) 26%,transparent),0 70px 0 var(--room)}
 .shut .btn{padding:0 16px}
 @media(min-width:700px){
- .jacket{--W:min(calc((100vw - 40px)/2),660px,max(300px,calc((100svh - 52px - var(--lip) - 96px)*1.155)))}
+ .jacket{--W:min(calc((100vw - 40px)/2),660px,max(300px,calc((100svh - 52px - var(--lip) - 96px)*1.155)));--H:max(var(--J),420px)}
  .spread{width:calc(var(--W)*2);margin:0 auto;transform-origin:50% 0}
  .book{display:grid;grid-template-columns:1fr 1fr}
- .lid{position:relative;right:auto;height:auto;min-height:var(--J)}
+ .lid{position:relative;right:auto;height:auto;min-height:var(--H)}
  .inner{position:relative;inset:auto;height:100%;border-radius:2px 0 0 2px;box-shadow:0 0 0 1px rgb(0 0 0/.1),0 22px 24px -18px rgb(0 0 0/.55)}
  .loose{width:calc(var(--W)*2);margin-inline:auto}
+ .over .art2{display:block;position:absolute;right:0;top:calc((var(--H) - var(--J))/2);width:var(--J);height:var(--J);--S:var(--J)}.over .leaf{background:var(--obi)}
+ .told{padding-top:26px}.told p{font-size:19px}
  .shut{padding-inline:calc((100vw - var(--W)*2)/2 + 2px)}
 }
 .band{padding:24px 22px 26px;background:var(--obi);color:var(--obiInk)}
@@ -168,20 +170,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .play{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.play .btn{margin-top:0!important}.play .btn+.btn{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px}
 .player{margin-top:16px}.player iframe{display:block;width:100%;height:450px;border:0;border-radius:10px;background:#fff}
 .band .aside{font-size:14.5px;line-height:1.45;margin-top:10px;max-width:32em}
-.told{padding:24px 22px 10px}
-.told>p{font-size:18px;line-height:1.55;text-wrap:pretty}
-.ask{margin-top:18px;border-top:1.5px solid var(--ink)}
-.ask li{border-bottom:1px solid color-mix(in srgb,var(--ink) 34%,transparent)}.ask li:last-child{border-bottom:0}
-.ask button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:54px;padding:10px 0;font-weight:700;font-size:17px;line-height:1.3}
-.ask button::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 16px no-repeat;transition:transform .35s var(--ease)}
-.ask button[aria-expanded=true]::after{transform:rotate(90deg);background:linear-gradient(currentColor,currentColor) center/2px 16px no-repeat}
-.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease);visibility:hidden}
-.fold.open{grid-template-rows:1fr;visibility:visible}
-.fold>div{overflow:hidden}
-.fold p{padding-bottom:12px;text-wrap:pretty}
-.fold p:last-child{padding-bottom:20px}
-.fold .price{font-weight:900;font-size:30px;line-height:1.1;letter-spacing:-.02em;padding-bottom:8px}
-.fold small{font-size:14.5px}
+.told{padding:18px 22px 20px}
+.told p{font-size:17px;line-height:1.52;text-wrap:pretty}
+@media(max-width:380px){.jacket{--H:510px}}
+@media(max-width:699px){.band{padding:18px 22px}.band h2{font-size:29px}.band .artist{font-size:17px;margin-top:4px}.band .play{margin-top:14px}.band .aside{margin-top:8px}
+ .player:empty,.band .artist span{display:none}
+ #credits{margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent);font-size:14.5px;line-height:1.5}
+ #credits dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#credits .led{display:none}}
+.plays b{font-weight:700}.band .plays{font-weight:400}
+.back2,.art2{display:none}.over .band,.over .told{display:none}.over .back2{display:block}
+.back2{padding:20px 22px 22px;color:var(--ink);font-size:15.5px;line-height:1.48}
+.back2 h3{font-weight:700;font-size:17px;margin-top:16px}.back2 h3:first-child{margin-top:0}.back2 p{margin-top:3px;text-wrap:pretty}
+.over .inner{background:linear-gradient(270deg,rgb(0 0 0/.2),transparent 6%),var(--paper);--ink:#1c1b19;color:#1c1b19}
 .on{padding:34px 22px 0;max-width:640px}
 .on h3{font-size:30px}
 .on a{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;text-decoration:none;line-height:1.45}
@@ -196,7 +196,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .slip a{display:inline-flex;min-height:44px;align-items:center;font-size:15px;font-weight:500}
 .dates{padding:22px 22px 0;font-size:14.5px;max-width:640px}
 @media(min-width:700px){.loose{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.dates,.on:not(:has(+.slip)){grid-column:1/-1}.on:not(:has(+.slip)){max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}.on:not(:has(+.slip)) h3{grid-column:1/-1}.slip{justify-self:start}}
-@media(min-width:1100px){.band{padding:34px 36px 32px}.band h2{font-size:42px}.told{padding:32px 36px 12px}.told>p{font-size:19px}.on,.dates{padding-left:36px}}
+@media(min-width:1100px){.band{padding:34px 36px 32px}.band h2{font-size:42px}.told{padding:36px 40px}.told p{font-size:21px;line-height:1.55}.back2{padding:32px 36px;font-size:16px}.on,.dates{padding-left:36px}}
 </style>
 
 <style>
@@ -247,7 +247,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .placard p{font-size:17px;line-height:1.58;margin-top:11px;text-wrap:pretty}
 .placard .made{font-weight:700;line-height:1.4;margin-top:0}
 .placard .unsure{font-weight:700;margin-top:20px}.placard .unsure+p{margin-top:4px}
-.band .plays small{display:inline}.band .plays{line-height:1.4}
 #v-name .placard{border-top:0;padding-top:0;margin-top:0}
 .placard sup{white-space:nowrap;font-size:11.5px;line-height:0;margin-left:3px;opacity:.75;font-weight:400;letter-spacing:.04em}
 .name{font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;position:relative}

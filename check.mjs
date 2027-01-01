@@ -9,7 +9,7 @@ for (const r of R) {
   const n = r.id || '(no id)';
   if (!/^[a-z0-9-]{2,40}$/.test(n)) say(n, 'id must be short lowercase words with hyphens');
   if (ids.has(n)) say(n, 'id is used twice'); ids.add(n);
-  for (const k of ['artist', 'title', 'label', 'cat', 'year', 'line', 'sound', 'start', 'system']) if (!r[k]) say(n, `"${k}" is missing`);
+  for (const k of ['artist', 'title', 'label', 'cat', 'year', 'line', 'sound', 'start']) if (!r[k]) say(n, `"${k}" is missing`);
   if ((r.line || '').length > 115) say(n, `the opening line is ${r.line.length} characters, keep it under 115`);
   if (!r.led?.length) say(n, 'nobody led us to it'); r.led?.forEach(l => { if (!l.who || !l.said || !web(l.url)) say(n, 'each source needs who, said and an https link'); });
   if (!web(r.cover)) say(n, 'cover link is missing');
@@ -31,10 +31,11 @@ const placard = (who, p) => {
   p.sources.forEach((s, i) => { if (!s.name || !s.gave || !web(s.url)) say(who, 'each source needs a name, a link and what it told us'); if (!used.has(i + 1)) say(who, `"${s.name}" is listed but nothing uses it`); });
 };
 const goes = (who, t) => { for (const [, i] of String(t).matchAll(/\[\[([^|\]]*)\|/g)) if (!pages.has(i) && !ids.has(i)) say(who, `the name "${i}" goes nowhere`); };
-for (const r of R) { if (!r.why && !r.placard) say(r.id, 'needs its story or a placard'); if (r.placard) { placard(r.id, r.placard); [...r.placard.text, ...(r.placard.open || [])].forEach(x => goes(r.id, x.t)); r.players?.flat().forEach(t => goes(r.id, t)); } }
+for (const r of R) { if (!r.why && !r.placard) say(r.id, 'needs its story or a placard'); const body = r.placard ? r.placard.text.map(x => x.t).join(' ') : r.why || ''; if (body.replace(/\[\[[^|]*\||\]\]/g, '').split(/\s+/).length > 55) say(r.id, 'the words inside the sleeve have to stay under 55, so the sleeve never grows'); if (r.placard) { placard(r.id, r.placard); [...r.placard.text, ...(r.placard.open || [])].forEach(x => goes(r.id, x.t)); r.players?.flat().forEach(t => goes(r.id, t)); } }
 for (const n of N) {
   placard(n.name, n); n.text.forEach(x => goes(n.name, x.t)); if (ids.has(n.id)) say(n.name, 'id is already a record');
-  if (n.seen.length < 2) say(n.name, 'a name only gets a page if it connects at least two records');
+  const on = new Set([...n.seen.map(x => x[0].back || x[0]), ...n.text.flatMap(x => [...x.t.matchAll(/\[\[([^|\]]*)\|/g)].map(m => m[1]))]);
+  if (!n.seen.length || on.size < 2) say(n.name, 'a name only gets a page if it leads to at least two other places');
   for (const [w, role] of n.seen) if (!role || (typeof w === 'string' ? !ids.has(w) : !S.back.some(b => b.title === w.back))) say(n.name, 'points at a record that is not here');
 }
 if (S.order.length !== R.length || new Set(S.order).size !== R.length || S.order.some(i => !ids.has(i))) say('order', 'the front crate must hold every record exactly once');

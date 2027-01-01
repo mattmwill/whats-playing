@@ -32,7 +32,6 @@
   },
   "sound": "Nine composed pieces for piano, drawing on jazz, classical and African music. On one of them he adds kalimba and electric piano.",
   "start": "Equipoise, the second track, which became his signature tune. Then Travelin’ Man, the one with kalimba and electric piano.",
-  "system": "Kevin Gray mastered this pressing from the original tapes. It’s one piano for nearly the whole record, so listen to how each note fades.",
   "buy": {
    "status": "In print",
    "fair": "$40",
@@ -78,59 +77,36 @@
   "placard": {
    "text": [
     {
-     "t": "Cowell grew up in Toledo, Ohio, where his parents ran a motel that took in Black musicians on tour. When he was six, Art Tatum, a family friend, sat down and played the piano in their house.",
-     "s": [
-      2
-     ]
-    },
-    {
-     "t": "By the time of this record he was 32. Two years earlier he and the trumpeter Charles Tolliver had started [[strata|Strata-East]], after they couldn’t find a label that would pay what they thought was a fair advance. They’d met in [[roach|Max Roach]]’s band.",
-     "s": [
-      2
-     ]
-    },
-    {
-     "t": "Inside the cover he lists the year he wrote each piece. They run from 1958, when he was a teenager, to 1972. Equipoise is from 1968, and Roach’s band recorded it that year. Emil Danenberg is named after his piano teacher at Oberlin.",
+     "t": "Cowell was 32. This came out on [[strata|Strata-East]], the label he and the trumpeter Charles Tolliver started after others wouldn’t pay what they thought was fair. Inside the cover he lists the year he wrote each piece, going back to 1958, when he was a teenager.",
      "s": [
       1,
-      3,
-      4
+      2
      ]
     }
    ],
+   "made": {
+    "t": "December 1973, White Plains, New York",
+    "s": [
+     2
+    ]
+   },
    "sources": [
-    {
-     "name": "Record sleeve, Discogs",
-     "url": "https://www.discogs.com/release/33558174-Stanley-Cowell-Musa-Ancestral-Streams",
-     "gave": "The studio, the dates and the year each piece was written"
-    },
     {
      "name": "Obituary, Artdaily",
      "url": "https://artdaily.com/news/131308/Stanley-Cowell--jazz-pianist-with-a-wide-range--dies-at-79",
      "gave": "His childhood, and how the label began"
     },
     {
-     "name": "Obituary, WBGO",
-     "url": "https://www.wbgo.org/post/stanley-cowell-pianist-composer-and-educator-kaleidoscopic-view-jazz-dead-79",
-     "gave": "Max Roach’s band and Equipoise"
-    },
-    {
-     "name": "Audiophile Audition",
-     "url": "https://www.audaud.com/stanley-cowell-musa-ancestral-streams-mack-avenue/",
-     "gave": "His teacher"
+     "name": "Record sleeve, Discogs",
+     "url": "https://www.discogs.com/release/33558174-Stanley-Cowell-Musa-Ancestral-Streams",
+     "gave": "The studio, the dates and the year each piece was written"
     }
-   ],
-   "made": {
-    "t": "December 10 and 11, 1973, at Minot Studios in White Plains, New York",
-    "s": [
-     1
-    ]
-   }
+   ]
   },
   "players": [
    [
     "[[cowell|Stanley Cowell]]",
-    "piano, and [[thumb|thumb piano]] with electric piano on Travelin’ Man"
+    "piano, [[thumb|thumb piano]], electric piano"
    ]
   ]
  },
@@ -161,7 +137,6 @@
   },
   "sound": "Two harps, two double basses, violin, hand percussion and voices, with Cohran on horn and Frankiphone, a thumb piano he electrified himself. It’s slow, and it’s more about the group than solos.",
   "start": "White Nile, which runs ten minutes. Then Cohran Blues.",
-  "system": "There are two double basses playing at once. Try to follow each one. Josh Bonati cut this pressing from the original digital tape.",
   "buy": {
    "status": "In print",
    "fair": "$45",
@@ -206,29 +181,21 @@
   "placard": {
    "text": [
     {
-     "t": "Cohran moved to Chicago from St. Louis in 1953. He played trumpet in Sun Ra’s Arkestra from 1959, and when the band left for New York in 1961, he stayed.",
+     "t": "Cohran played in Sun Ra’s band in Chicago and stayed when it left for New York. In 1993 the city’s planetarium asked him to score a show about astronomy in Africa. His [[thumb|Frankiphone]] is an electric thumb piano named after his mother.",
      "s": [
       1,
-      2
-     ]
-    },
-    {
-     "t": "In 1965 he helped found the [[aacm|AACM]]. Two years later he opened the Affro-Arts Theater, with concerts, music lessons and dance classes. Maurice White of [[ewf|Earth, Wind & Fire]] wrote that it’s where he first saw a kalimba, a kind of [[thumb|thumb piano]].",
-     "s": [
       2,
-      1,
       3
-     ]
-    },
-    {
-     "t": "The planetarium asked him for this music to go with a show about astronomy in Africa, using pictures from observatories there. It was Sun Ra who’d encouraged him to visit the planetarium. The Frankiphone, his electric thumb piano, is named after his mother.",
-     "s": [
-      1,
-      4,
-      2
      ]
     }
    ],
+   "made": {
+    "t": "1993, Chicago",
+    "s": [
+     1,
+     4
+    ]
+   },
    "sources": [
     {
      "name": "Torn Light Records, Chicago",
@@ -236,63 +203,42 @@
      "gave": "His life in Chicago, the theater and the commission"
     },
     {
-     "name": "Obituary, The Vinyl Factory",
-     "url": "https://thevinylfactory.com/features/artistic-heritage-kelan-phil-cohran-obituary/",
-     "gave": "Sun Ra, the AACM and the Frankiphone"
-    },
-    {
-     "name": "Sun Ra newsletter",
-     "url": "https://sunra.substack.com/p/phil-cohran",
-     "gave": "Maurice White and the kalimba"
-    },
-    {
      "name": "Review, HHV Mag",
      "url": "https://www.hhv-mag.com/review/kelan-philip-cohran-legacy-african-skies/?lang=en",
      "gave": "The planetarium show"
+    },
+    {
+     "name": "Obituary, The Vinyl Factory",
+     "url": "https://thevinylfactory.com/features/artistic-heritage-kelan-phil-cohran-obituary/",
+     "gave": "Sun Ra, the AACM and the Frankiphone"
     },
     {
      "name": "Review, South Side Weekly",
      "url": "https://southsideweekly.com/white-nile/",
      "gave": "Who played, and the 2010 release"
     }
-   ],
-   "made": {
-    "t": "1993, for the Adler Planetarium in Chicago. Not released until 2010",
-    "s": [
-     1,
-     5
-    ]
-   },
-   "open": [
-    {
-     "t": "Whether Sun Ra lived to see it. He died in 1993, and the record is dedicated to him. One review says it was recorded a few weeks before his death. Another says it comes from a tribute concert held after it.",
-     "s": [
-      4,
-      5
-     ]
-    }
    ]
   },
   "players": [
    [
-    "Phil Cohran",
-    "trumpet, harp, violin-uke, [[thumb|Frankiphone]], voice"
+    "[[cohran|Phil Cohran]]",
+    "trumpet, harp, Frankiphone"
    ],
    [
     "Malik Cohran",
-    "guitar, flute, bass"
+    "bass, flute"
    ],
    [
     "Oscar Brown III",
-    "flute, bass"
+    "bass, flute"
    ],
    [
     "Josefe Maria Verna",
-    "flute, harp, trombone"
+    "harp, flute"
    ],
    [
     "Aquilla Sadalla",
-    "voice, bass clarinet"
+    "voice"
    ]
   ]
  },
@@ -330,7 +276,6 @@
   "sound": "Voice, synthesizers and hand-built percussion. Some tracks are all rhythm, and a few are close to lullabies.",
   "why": "Hardly anyone noticed it in 1988. Years later John Gómez put one track, Cântico Brasileiro No. 3, on his compilation Outro Tempo, and people went looking for the album. Mr Bongo reissued it, and Maria Rita herself wanted it kept in print.",
   "start": "Cântico Brasileiro No. 3 (Kamaiurá), the first track. Then Canção de Barco e de Olvido, which is just her and Luiz Eça on piano.",
-  "system": "The percussion group is Uakti. Listen to their handmade instruments against the synthesizers.",
   "buy": {
    "status": "In print",
    "fair": "$26",
@@ -367,7 +312,21 @@
     "Uakti build their percussion. Phil Cohran electrified his own thumb piano."
    ]
   ],
-  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e6/c6/72/e6c6725c-08fe-bd68-21e7-5b06761eedfc/cover.jpg/{s}x{s}bb.jpg"
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e6/c6/72/e6c6725c-08fe-bd68-21e7-5b06761eedfc/cover.jpg/{s}x{s}bb.jpg",
+  "players": [
+   [
+    "Maria Rita",
+    "voice"
+   ],
+   [
+    "Luiz Eça",
+    "piano"
+   ],
+   [
+    "Uakti",
+    "percussion"
+   ]
+  ]
  },
  {
   "id": "clouds",
@@ -402,7 +361,6 @@
   "sound": "Rhodes, guitar, soft synths, melodica and a little trumpet. It’s ambient, but there are real tunes in it.",
   "why": "Tako Reyenga of Music From Memory got Gigi Masin, Jonny Nash and Marco Sterk, who records as Young Marco, together in a room on the Warmoesstraat. Everything was improvised and done in one take.",
   "start": "Talk to the Church, which is two and a half minutes long. Then Broken Clouds, first on side two.",
-  "system": "Because it’s improvised, you can hear them react to each other. Listen to what happens as a Rhodes chord fades out.",
   "buy": {
    "status": "Used or old stock",
    "fair": "$85 to $95",
@@ -440,7 +398,21 @@
     "Another trio. They recorded in Jobim’s house."
    ]
   ],
-  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c7/99/c2/c799c2ec-6fe7-64aa-4e00-f92b74284dd4/0670579630221_cover.jpg/{s}x{s}bb.jpg"
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c7/99/c2/c799c2ec-6fe7-64aa-4e00-f92b74284dd4/0670579630221_cover.jpg/{s}x{s}bb.jpg",
+  "players": [
+   [
+    "Gigi Masin",
+    ""
+   ],
+   [
+    "Jonny Nash",
+    ""
+   ],
+   [
+    "Marco Sterk",
+    ""
+   ]
+  ]
  },
  {
   "id": "morning",
@@ -471,7 +443,6 @@
   "sound": "Synthesizers, bass, keyboards and a Linn drum, all played by Suzuki. It’s light and tuneful, somewhere between jazz and ambient.",
   "why": "He’d played with Art Blakey and Stan Getz before he made this. It came out on Music Interior, a series JVC made for playing at home, and it’s usually the one people start with.",
   "start": "Meet Me in the Sheep Meadow. Then the title track.",
-  "system": "He’s a bassist, so listen to the low end. There’s a lot of space between the sounds.",
   "buy": {
    "status": "Used only",
    "fair": "$75 to $115",
@@ -509,7 +480,13 @@
     "Ryuichi Sakamoto plays piano on this one, very quietly."
    ]
   ],
-  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b8/9d/3b/b89d3b1a-87f3-31f1-1da0-64eaee7d6eca/VEATP-36204.jpg/{s}x{s}bb.jpg"
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b8/9d/3b/b89d3b1a-87f3-31f1-1da0-64eaee7d6eca/VEATP-36204.jpg/{s}x{s}bb.jpg",
+  "players": [
+   [
+    "Yoshio Suzuki",
+    "everything"
+   ]
+  ]
  },
  {
   "id": "topology",
@@ -539,7 +516,6 @@
   },
   "sound": "Acoustic jazz with strong tunes. Dragon Dance opens with a long stretch of solo piano before the band comes in.",
   "start": "Dragon Dance. If you want something slower, World Peace, a ballad Land wrote.",
-  "system": "BBE spread it over two records at 45rpm. The solo piano that opens Dragon Dance is a good place to hear it.",
   "buy": {
    "status": "In print",
    "fair": "$43 to $46",
@@ -584,32 +560,21 @@
   "placard": {
    "text": [
     {
-     "t": "Terashita was in his early thirties and had made one album of his own, Great Harvest, in 1978. He wrote five of the six tunes on this one.",
+     "t": "Terashita was in his early thirties, with one album behind him. [[land|Harold Land]] was 55. He’d joined Clifford Brown and [[roach|Max Roach]]’s quintet thirty years before. Terashita wrote five of the six tunes, and Land wrote World Peace.",
      "s": [
-      2
-     ]
-    },
-    {
-     "t": "[[land|Harold Land]] was 55. Thirty years before, he’d joined the quintet that Clifford Brown and [[roach|Max Roach]] led together. After two years he left to be near his family in Los Angeles, and he stayed there.",
-     "s": [
-      3,
-      4
-     ]
-    },
-    {
-     "t": "From 1983 he was in the Timeless All Stars, a group that toured Japan. World Peace is the one tune here that he wrote.",
-     "s": [
-      4,
-      2
+      1,
+      2,
+      3
      ]
     }
    ],
+   "made": {
+    "t": "June 11, 1984",
+    "s": [
+     4
+    ]
+   },
    "sources": [
-    {
-     "name": "Record sleeve, Discogs",
-     "url": "https://www.discogs.com/release/14130502-Makoto-Terashita-Meets-Harold-Land-Topology",
-     "gave": "The date, and who played"
-    },
     {
      "name": "Reissue notes, Soundohm",
      "url": "https://www.soundohm.com/product/topology",
@@ -624,37 +589,22 @@
      "name": "Los Angeles Jazz Society",
      "url": "https://lajazz.org/harold-land-1991",
      "gave": "The Timeless All Stars"
-    }
-   ],
-   "made": {
-    "t": "June 11, 1984",
-    "s": [
-     1
-    ]
-   },
-   "open": [
-    {
-     "t": "How the two of them met, and which studio they used. The reissue booklet has interviews with Terashita and with Shoji Aketagawa, so the answers may be in there. I haven’t read it.",
-     "s": [
-      1
-     ]
     },
     {
-     "t": "The year. The reissue notes give June 11, 1984 in one place and 1983 in another.",
-     "s": [
-      2
-     ]
+     "name": "Record sleeve, Discogs",
+     "url": "https://www.discogs.com/release/14130502-Makoto-Terashita-Meets-Harold-Land-Topology",
+     "gave": "The date, and who played"
     }
    ]
   },
   "players": [
    [
-    "Makoto Terashita",
+    "[[terashita|Makoto Terashita]]",
     "piano"
    ],
    [
     "[[land|Harold Land]]",
-    "tenor saxophone"
+    "saxophone"
    ],
    [
     "Yasushi Yoneki",
@@ -698,16 +648,15 @@
    }
   ],
   "hear": {
-   "none": "Not streaming. I tried Apple Music, Deezer, Bandcamp and Qobuz.",
+   "none": "Not streaming.",
    "alt": {
-    "name": "Destiny’s Dance on Apple Music",
-    "why": "A different album, but it’s the same player.",
+    "name": "Destiny’s Dance",
+    "why": "You can hear him on",
     "url": "https://music.apple.com/us/album/destinys-dance/1760373177"
    }
   },
   "sound": "Tenor saxophone with piano, bass and drums. Nearly all of it is slow.",
   "start": "Close to You Alone, nearly nine minutes. Then Autumn in New York.",
-  "system": "Audiophile labels have reissued this more than once. Listen to Cecil McBee’s bass.",
   "buy": {
    "status": "In print",
    "fair": "$40 or $65",
@@ -755,70 +704,46 @@
   "placard": {
    "text": [
     {
-     "t": "Freeman’s father and two of his uncles were jazz musicians in Chicago. He remembers hearing his father, Von, at the Regal Theater when he was five.",
+     "t": "Freeman’s father was a saxophonist in Chicago. By 1978 Freeman was in New York, where musicians were putting on their own concerts in lofts. He was known for wilder music than this. [[mcbee|Cecil McBee]], the bassist, wrote Close to You Alone.",
      "s": [
-      2
-     ]
-    },
-    {
-     "t": "He went to Northwestern on a mathematics scholarship and came out with a music degree. While he was there he joined the [[aacm|AACM]], an association of Chicago musicians that [[skies|Phil Cohran]] had helped found in 1965.",
-     "s": [
+      1,
       2,
       3
      ]
-    },
-    {
-     "t": "In the seventies he moved to New York, where musicians were running their own concerts in lofts. Bob Cummins owned India Navigation, and he engineered this record himself. Freeman said years later that Cummins “just believed in my voice.”",
-     "s": [
-      2,
-      4,
-      1
-     ]
-    },
-    {
-     "t": "The bassist, [[mcbee|Cecil McBee]], wrote Close to You Alone.",
-     "s": [
-      5
-     ]
     }
    ],
+   "made": {
+    "t": "October 1978 and January 1979, New York",
+    "s": [
+     4
+    ]
+   },
    "sources": [
-    {
-     "name": "Reissue notes, Zashabuti",
-     "url": "https://zashabuti.com/product/chico-freeman-spirit-sensitive-lp-album-ltd",
-     "gave": "The studio, the dates and who played when"
-    },
     {
      "name": "New York City Jazz Record, November 2025",
      "url": "https://nycjazzrecord.com/wp-content/uploads/2025/10/8-9.pdf",
      "gave": "His family, Northwestern and New York"
     },
     {
-     "name": "Obituary, The Vinyl Factory",
-     "url": "https://thevinylfactory.com/features/artistic-heritage-kelan-phil-cohran-obituary/",
-     "gave": "How the AACM started"
-    },
-    {
-     "name": "Chico Freeman interview, Jazz Weekly",
-     "url": "https://jazzweekly.com/?p=16506",
-     "gave": "What he said about Cummins"
+     "name": "Acoustic Sounds",
+     "url": "https://store.acousticsounds.com/d/199323/Chico_Freeman-Spirit_Sensitive-45_RPM_Vinyl_Record",
+     "gave": "How different it was from his other records"
     },
     {
      "name": "Spirit Sensitive, Wikipedia",
      "url": "https://en.wikipedia.org/wiki/Spirit_Sensitive",
      "gave": "Who wrote each tune"
+    },
+    {
+     "name": "Reissue notes, Zashabuti",
+     "url": "https://zashabuti.com/product/chico-freeman-spirit-sensitive-lp-album-ltd",
+     "gave": "The studio, the dates and who played when"
     }
-   ],
-   "made": {
-    "t": "October 1978 and January 1979, at India Navigation’s studio in New York",
-    "s": [
-     1
-    ]
-   }
+   ]
   },
   "players": [
    [
-    "Chico Freeman",
+    "[[freeman|Chico Freeman]]",
     "saxophone"
    ],
    [
@@ -831,11 +756,11 @@
    ],
    [
     "Billy Hart",
-    "drums, January"
+    "drums"
    ],
    [
     "Famoudou Don Moye",
-    "drums, October"
+    "drums"
    ]
   ]
  },
@@ -866,9 +791,8 @@
    "apple": "https://music.apple.com/us/album/casa/1488015524"
   },
   "sound": "Very quiet bossa nova. Ryuichi Sakamoto plays piano, Jaques Morelenbaum plays cello and Paula Morelenbaum sings, with a few guests.",
-  "why": "The Morelenbaums spent ten years in Jobim’s own band. Sakamoto had played in a bossa nova group as a teenager.",
+  "why": "The Morelenbaums spent ten years in Jobim’s own band. Sakamoto had played in a bossa nova group as a teenager. They recorded these songs in Jobim’s house in Rio, with a few guests.",
   "start": "As Praias Desertas, then O Amor em Paz.",
-  "system": "It was recorded in a house, not a studio. Listen for the room around her voice and the cello.",
   "buy": {
    "status": "In print in Japan",
    "fair": "$65 to $92",
@@ -910,7 +834,21 @@
     "More well-known songs played gently, with a saxophone instead of a voice."
    ]
   ],
-  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f0/c5/33/f0c53370-533e-beba-ecc5-f9fb9e569a96/881036000062_cover.jpg/{s}x{s}bb.jpg"
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f0/c5/33/f0c53370-533e-beba-ecc5-f9fb9e569a96/881036000062_cover.jpg/{s}x{s}bb.jpg",
+  "players": [
+   [
+    "Ryuichi Sakamoto",
+    "piano"
+   ],
+   [
+    "Jaques Morelenbaum",
+    "cello"
+   ],
+   [
+    "Paula Morelenbaum",
+    "voice"
+   ]
+  ]
  },
  {
   "id": "amara",
@@ -945,7 +883,6 @@
   "sound": "Cuban son as played in West and Central Africa, with voice, horns, hand percussion and a lot of echo on the guitar.",
   "why": "He was a singer and percussionist from Guinea who made his name in Dakar’s nightclubs, then moved on to Cameroon and Gabon. These ten songs are everything he put out.",
   "start": "N’Niyo, the opener. Then Salamouti, which runs nine minutes. Wait for the falsetto.",
-  "system": "It isn’t a polished recording. Listen to how close the hand percussion is and how far back the guitar sits.",
   "buy": {
    "status": "Used or old stock",
    "fair": "$62 to $90",
@@ -978,7 +915,13 @@
     "He sang Cuban music in Dakar. Here a pianist from Tokyo plays Brazilian songs in Rio."
    ]
   ],
-  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/50/04/a9/5004a966-65b2-ded6-68c1-f0a77892e577/4260126061057.jpg/{s}x{s}bb.jpg"
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/50/04/a9/5004a966-65b2-ded6-68c1-f0a77892e577/4260126061057.jpg/{s}x{s}bb.jpg",
+  "players": [
+   [
+    "Amara Touré",
+    "voice, percussion"
+   ]
+  ]
  },
  {
   "id": "wede",
@@ -1013,7 +956,6 @@
   "sound": "All instrumental. The keyboards take the part a singer would, over long, steady grooves.",
   "why": "Mergia later drove a cab in Washington, DC, and kept a keyboard in the trunk to practise between fares. The album came out on cassette in 1978, and his own copy is the only one anyone has found to work from.",
   "start": "The title track. Then let the rest of the side play.",
-  "system": "It was made from a cassette, so there’s hiss and the edges are soft. Listen to the organ.",
   "buy": {
    "status": "Getting scarce new",
    "fair": "$24 to $40",
@@ -1051,7 +993,17 @@
     "Another bandleader with his own sound. His came from a thumb piano he electrified himself."
    ]
   ],
-  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8a/13/89/8a1389b7-844a-490f-b53d-67cfee59ce46/656605345567.jpg/{s}x{s}bb.jpg"
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8a/13/89/8a1389b7-844a-490f-b53d-67cfee59ce46/656605345567.jpg/{s}x{s}bb.jpg",
+  "players": [
+   [
+    "Hailu Mergia",
+    "keyboards"
+   ],
+   [
+    "Dahlak Band",
+    ""
+   ]
+  ]
  },
  {
   "id": "lucas",
@@ -1081,7 +1033,6 @@
   "sound": "Side one is plain folk songs with good tunes. Side two is instrumentals, a blues and a raga.",
   "why": "Warner Brothers turned down his demo, so he pressed it himself in 1975. The cover is a Stanley Mouse drawing that was first made for Hendrix. Fans call it the OM album, after the label name he made up for it.",
   "start": "Plain & Sane & Simple Melody, the first song.",
-  "system": "It’s a small, close recording. Listen for his voice layered over itself, and his fingers on the strings.",
   "buy": {
    "status": "In print",
    "fair": "$25",
@@ -1117,7 +1068,13 @@
     "Another one that nearly didn’t survive. The reissue comes from a single cassette."
    ]
   ],
-  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/21/bc/63/21bc6374-c859-0776-453a-01934aff2d29/60524.jpg/{s}x{s}bb.jpg"
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/21/bc/63/21bc6374-c859-0776-453a-01934aff2d29/60524.jpg/{s}x{s}bb.jpg",
+  "players": [
+   [
+    "Ted Lucas",
+    ""
+   ]
+  ]
  },
  {
   "id": "howe",
@@ -1151,9 +1108,8 @@
    "note": "Apple’s version runs 14 tracks."
   },
   "sound": "English songs about growing up, set in Yorkshire, London and Dorset. The producer was Bobby Scott, an American jazz pianist, and the chords aren’t the usual folk ones.",
-  "why": "It tells the story of her life so far, in order. It came out in the summer of 1971 and disappeared. Numero Group reissued it.",
+  "why": "English songs that tell the story of her life so far, in order, from Yorkshire to London to Dorset. The producer was an American jazz pianist. It came out in the summer of 1971 and disappeared, until Numero Group reissued it.",
   "start": "Up North. Then go back to the Prologue and play it straight through, because it’s built as one piece.",
-  "system": "Her voice is recorded very plainly. Listen to what the piano is doing underneath it.",
   "buy": {
    "status": "In print",
    "fair": "$25 to $28",
@@ -1185,6 +1141,16 @@
     "If you liked the chords, this is a jazz quartet playing mostly ballads."
    ]
   ],
-  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/31/32/e5/3132e5b3-0a61-d6ff-b8c5-ce92b61074f2/cover.jpg/{s}x{s}bb.jpg"
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/31/32/e5/3132e5b3-0a61-d6ff-b8c5-ce92b61074f2/cover.jpg/{s}x{s}bb.jpg",
+  "players": [
+   [
+    "Catherine Howe",
+    "voice"
+   ],
+   [
+    "Bobby Scott",
+    "producer"
+   ]
+  ]
  }
 ]

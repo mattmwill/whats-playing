@@ -21,29 +21,58 @@
   ],
   "text": [
    {
-    "t": "He joined [[roach|Max Roach]]’s band in 1967 and met the trumpeter Charles Tolliver there. Four years later they started [[strata|Strata-East]].",
+    "t": "Cowell grew up in Toledo, Ohio, where his parents ran a motel that took in Black musicians on tour. When he was six, Art Tatum, a family friend, sat down and played the piano in their house.",
     "s": [
      1
     ]
    },
    {
-    "t": "In August 1969 he recorded Medina with [[hutcherson|Bobby Hutcherson]] and [[land|Harold Land]]. Blue Note didn’t put it out until 1980.",
+    "t": "He joined [[roach|Max Roach]]’s band in 1967 and met the trumpeter Charles Tolliver there. Four years later they started [[strata|Strata-East]].",
     "s": [
      2
     ]
    },
    {
+    "t": "Inside the cover he lists the year he wrote each piece. They run from 1958, when he was a teenager, to 1972. Equipoise is from 1968, and Roach’s band recorded it that year. Emil Danenberg is named after his piano teacher at Oberlin.",
+    "s": [
+     3,
+     2,
+     4
+    ]
+   },
+   {
+    "t": "In August 1969 he recorded Medina with [[hutcherson|Bobby Hutcherson]] and [[land|Harold Land]]. Blue Note didn’t put it out until 1980.",
+    "s": [
+     5
+    ]
+   },
+   {
     "t": "In 1990 he made an album called Close to You Alone, which is the name of a [[mcbee|Cecil McBee]] tune. McBee plays bass on it.",
     "s": [
-     3
+     6
     ]
    }
   ],
   "sources": [
    {
+    "name": "Obituary, Artdaily",
+    "url": "https://artdaily.com/news/131308/Stanley-Cowell--jazz-pianist-with-a-wide-range--dies-at-79",
+    "gave": "His childhood, and how the label began"
+   },
+   {
     "name": "Obituary, WBGO",
     "url": "https://www.wbgo.org/post/stanley-cowell-pianist-composer-and-educator-kaleidoscopic-view-jazz-dead-79",
     "gave": "Max Roach and Strata-East"
+   },
+   {
+    "name": "Record sleeve, Discogs",
+    "url": "https://www.discogs.com/release/33558174-Stanley-Cowell-Musa-Ancestral-Streams",
+    "gave": "The studio, the dates and the year each piece was written"
+   },
+   {
+    "name": "Audiophile Audition",
+    "url": "https://www.audaud.com/stanley-cowell-musa-ancestral-streams-mack-avenue/",
+    "gave": "His teacher"
    },
    {
     "name": "Session notes for Medina",
@@ -322,13 +351,13 @@
   ],
   "text": [
    {
-    "t": "[[skies|Phil Cohran]] started it with Muhal Richard Abrams, Steve McCall and Jodie Christian. He left later, partly because they disagreed about tradition.",
+    "t": "[[cohran|Phil Cohran]] started it with Muhal Richard Abrams, Steve McCall and Jodie Christian. He left later, partly because they disagreed about tradition.",
     "s": [
      1
     ]
    },
    {
-    "t": "[[spirit|Chico Freeman]] joined while he was a student at Northwestern, and studied composition with Abrams.",
+    "t": "[[freeman|Chico Freeman]] joined while he was a student at Northwestern, and studied composition with Abrams.",
     "s": [
      2
     ]
@@ -363,13 +392,13 @@
   ],
   "text": [
    {
-    "t": "White wrote that he first saw a kalimba at the theater [[skies|Phil Cohran]] ran on the South Side of Chicago.",
+    "t": "White wrote that he first saw a kalimba at the theater [[cohran|Phil Cohran]] ran on the South Side of Chicago.",
     "s": [
      1
     ]
    },
    {
-    "t": "After college, [[spirit|Chico Freeman]] played with the band.",
+    "t": "After college, [[freeman|Chico Freeman]] played with the band.",
     "s": [
      2
     ]
@@ -410,7 +439,7 @@
     ]
    },
    {
-    "t": "[[skies|Phil Cohran]] made an electric one that could play beyond the usual twelve notes. He called it the Frankiphone, after his mother.",
+    "t": "[[cohran|Phil Cohran]] made an electric one that could play beyond the usual twelve notes. He called it the Frankiphone, after his mother.",
     "s": [
      2
     ]
@@ -437,6 +466,214 @@
     "name": "Sun Ra newsletter",
     "url": "https://sunra.substack.com/p/phil-cohran",
     "gave": "Maurice White"
+   }
+  ]
+ },
+ {
+  "id": "freeman",
+  "name": "Chico Freeman",
+  "what": "Saxophonist. Born in Chicago.",
+  "seen": [
+   [
+    "spirit",
+    "Saxophone."
+   ]
+  ],
+  "text": [
+   {
+    "t": "Freeman’s father and two of his uncles were jazz musicians in Chicago. He remembers hearing his father, Von, at the Regal Theater when he was five.",
+    "s": [
+     1
+    ]
+   },
+   {
+    "t": "He went to Northwestern on a mathematics scholarship and came out with a music degree. While he was there he joined the [[aacm|AACM]], an association of Chicago musicians that [[cohran|Phil Cohran]] had helped found in 1965.",
+    "s": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": "In the seventies he moved to New York, where musicians were running their own concerts in lofts. Bob Cummins owned India Navigation, and he engineered this record himself. Freeman said years later that Cummins “just believed in my voice.”",
+    "s": [
+     1,
+     3,
+     4
+    ]
+   },
+   {
+    "t": "The bassist, [[mcbee|Cecil McBee]], wrote Close to You Alone.",
+    "s": [
+     5
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "New York City Jazz Record, November 2025",
+    "url": "https://nycjazzrecord.com/wp-content/uploads/2025/10/8-9.pdf",
+    "gave": "His family, Northwestern and New York"
+   },
+   {
+    "name": "Obituary, The Vinyl Factory",
+    "url": "https://thevinylfactory.com/features/artistic-heritage-kelan-phil-cohran-obituary/",
+    "gave": "How the AACM started"
+   },
+   {
+    "name": "Chico Freeman interview, Jazz Weekly",
+    "url": "https://jazzweekly.com/?p=16506",
+    "gave": "What he said about Cummins"
+   },
+   {
+    "name": "Reissue notes, Zashabuti",
+    "url": "https://zashabuti.com/product/chico-freeman-spirit-sensitive-lp-album-ltd",
+    "gave": "The studio, the dates and who played when"
+   },
+   {
+    "name": "Spirit Sensitive, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Spirit_Sensitive",
+    "gave": "Who wrote each tune"
+   }
+  ]
+ },
+ {
+  "id": "cohran",
+  "name": "Phil Cohran",
+  "what": "Trumpeter, composer and teacher, 1927 to 2017. Lived in Chicago.",
+  "seen": [
+   [
+    "skies",
+    "Trumpet, harp, Frankiphone and voice."
+   ]
+  ],
+  "text": [
+   {
+    "t": "Cohran moved to Chicago from St. Louis in 1953. He played trumpet in Sun Ra’s Arkestra from 1959, and when the band left for New York in 1961, he stayed.",
+    "s": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": "In 1965 he helped found the [[aacm|AACM]]. Two years later he opened the Affro-Arts Theater, with concerts, music lessons and dance classes. Maurice White of [[ewf|Earth, Wind & Fire]] wrote that it’s where he first saw a kalimba, a kind of [[thumb|thumb piano]].",
+    "s": [
+     2,
+     1,
+     3
+    ]
+   },
+   {
+    "t": "The planetarium asked him for this music to go with a show about astronomy in Africa, using pictures from observatories there. It was Sun Ra who’d encouraged him to visit the planetarium. The Frankiphone, his electric thumb piano, is named after his mother.",
+    "s": [
+     1,
+     4,
+     2
+    ]
+   }
+  ],
+  "open": [
+   {
+    "t": "Whether Sun Ra lived to see it. He died in 1993, and the record is dedicated to him. One review says it was recorded a few weeks before his death. Another says it comes from a tribute concert held after it.",
+    "s": [
+     4,
+     5
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Torn Light Records, Chicago",
+    "url": "https://www.tornlightrecords.com/connected-to-the-cosmos-kelan-phil-cohran-african-skies-and-community-building-in-chicago/",
+    "gave": "His life in Chicago, the theater and the commission"
+   },
+   {
+    "name": "Obituary, The Vinyl Factory",
+    "url": "https://thevinylfactory.com/features/artistic-heritage-kelan-phil-cohran-obituary/",
+    "gave": "Sun Ra, the AACM and the Frankiphone"
+   },
+   {
+    "name": "Sun Ra newsletter",
+    "url": "https://sunra.substack.com/p/phil-cohran",
+    "gave": "Maurice White and the kalimba"
+   },
+   {
+    "name": "Review, HHV Mag",
+    "url": "https://www.hhv-mag.com/review/kelan-philip-cohran-legacy-african-skies/?lang=en",
+    "gave": "The planetarium show"
+   },
+   {
+    "name": "Review, South Side Weekly",
+    "url": "https://southsideweekly.com/white-nile/",
+    "gave": "Who played, and the 2010 release"
+   }
+  ]
+ },
+ {
+  "id": "terashita",
+  "name": "Makoto Terashita",
+  "what": "Pianist, from Japan.",
+  "seen": [
+   [
+    "topology",
+    "Piano, and he wrote five of the six tunes."
+   ]
+  ],
+  "text": [
+   {
+    "t": "Terashita was in his early thirties and had made one album of his own, Great Harvest, in 1978. He wrote five of the six tunes on this one.",
+    "s": [
+     1
+    ]
+   },
+   {
+    "t": "[[land|Harold Land]] was 55. Thirty years before, he’d joined the quintet that Clifford Brown and [[roach|Max Roach]] led together. After two years he left to be near his family in Los Angeles, and he stayed there.",
+    "s": [
+     2,
+     3
+    ]
+   },
+   {
+    "t": "From 1983 he was in the Timeless All Stars, a group that toured Japan. World Peace is the one tune here that he wrote.",
+    "s": [
+     3,
+     1
+    ]
+   }
+  ],
+  "open": [
+   {
+    "t": "How the two of them met, and which studio they used. The reissue booklet has interviews with Terashita and with Shoji Aketagawa, so the answers may be in there. I haven’t read it.",
+    "s": [
+     4
+    ]
+   },
+   {
+    "t": "The year. The reissue notes give June 11, 1984 in one place and 1983 in another.",
+    "s": [
+     1
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Reissue notes, Soundohm",
+    "url": "https://www.soundohm.com/product/topology",
+    "gave": "Terashita’s age, his first album and who wrote what"
+   },
+   {
+    "name": "All About Jazz",
+    "url": "https://www.allaboutjazz.com/musicians/harold-land",
+    "gave": "Land’s years with Brown and Roach"
+   },
+   {
+    "name": "Los Angeles Jazz Society",
+    "url": "https://lajazz.org/harold-land-1991",
+    "gave": "The Timeless All Stars"
+   },
+   {
+    "name": "Record sleeve, Discogs",
+    "url": "https://www.discogs.com/release/14130502-Makoto-Terashita-Meets-Harold-Land-Topology",
+    "gave": "The date, and who played"
    }
   ]
  }
