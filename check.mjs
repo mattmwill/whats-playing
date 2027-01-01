@@ -9,7 +9,7 @@ for (const r of R) {
   const n = r.id || '(no id)';
   if (!/^[a-z0-9-]{2,40}$/.test(n)) say(n, 'id must be short lowercase words with hyphens');
   if (ids.has(n)) say(n, 'id is used twice'); ids.add(n);
-  for (const k of ['artist', 'title', 'label', 'cat', 'year', 'line', 'sound', 'why', 'start', 'system', 'when']) if (!r[k]) say(n, `"${k}" is missing`);
+  for (const k of ['artist', 'title', 'label', 'cat', 'year', 'line', 'sound', 'why', 'start', 'system']) if (!r[k]) say(n, `"${k}" is missing`);
   if ((r.line || '').length > 115) say(n, `the opening line is ${r.line.length} characters, keep it under 115`);
   if (!r.led?.length) say(n, 'nobody led us to it'); r.led?.forEach(l => { if (!l.who || !l.said || !web(l.url)) say(n, 'each source needs who, said and an https link'); });
   if (!web(r.cover)) say(n, 'cover link is missing');

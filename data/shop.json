@@ -15,63 +15,58 @@
  ],
  "sections": [
   {
-   "wall": "For the hour",
+   "wall": "How it was made",
    "cards": [
     {
-     "id": "first-coffee",
-     "name": "First coffee",
-     "note": "Nothing in here will ask you a question before you’re ready.",
+     "id": "nearly-lost",
+     "name": "Nearly lost",
+     "note": "One came off a single cassette. One was in the shops for a month. One started as five hundred copies.",
      "paper": "#fff3c9",
      "ids": [
-      "morning",
-      "casa",
-      "lucas"
-     ]
-    },
-    {
-     "id": "windows-open",
-     "name": "Cooking, windows open",
-     "note": "Things that move without shoving.",
-     "paper": "#ffd9c2",
-     "ids": [
-      "amara",
-      "brasileira",
       "wede",
-      "casa"
+      "howe",
+      "topology"
      ]
     },
     {
-     "id": "one-lamp",
-     "name": "One lamp on",
-     "note": "For after the dishes, before bed. Keep it low.",
+     "id": "by-themselves",
+     "name": "Played alone",
+     "note": "One musician on the whole record.",
      "paper": "#dfe3ff",
      "ids": [
       "musa",
-      "spirit",
+      "morning"
+     ]
+    },
+    {
+     "id": "in-days",
+     "name": "Done in days",
+     "note": "Two days for one, three for the other.",
+     "paper": "#ffd9c2",
+     "ids": [
+      "musa",
       "clouds"
      ]
     },
     {
-     "id": "sit-down",
-     "name": "Sit down for this one",
-     "note": "A whole side. Phone in the other room.",
+     "id": "home-built",
+     "name": "Handmade instruments",
+     "note": "An electrified thumb piano, and a percussion group who make everything they play.",
      "paper": "#d8efdc",
      "ids": [
       "skies",
-      "topology",
-      "musa"
+      "brasileira"
      ]
     },
     {
-     "id": "rain",
-     "name": "Rain on the glass",
-     "note": "You know the kind of day.",
+     "id": "cowell",
+     "name": "Around Stanley Cowell",
+     "note": "His own record, one with a bassist who recorded for his label, and one by a tenor player he worked with.",
      "paper": "#e2ecf2",
      "ids": [
-      "howe",
-      "clouds",
-      "lucas",
-      "spirit"
+      "musa",
+      "spirit",
+      "topology"
      ]
     }
    ]
@@ -81,8 +76,8 @@
    "cards": [
     {
      "id": "japan",
-     "name": "Japan, or by way of it",
-     "note": "Look for the obi, the paper strip down the side. If it’s still on, it costs more.",
+     "name": "Japan",
+     "note": "Two made there, and one a Tokyo pianist made in Rio.",
      "paper": "#ffdcdc",
      "ids": [
       "topology",
@@ -93,7 +88,7 @@
     {
      "id": "brazil",
      "name": "Brazil",
-     "note": "One in Jobim’s house, one out in the trees.",
+     "note": "Jobim’s songs in his own house, and indigenous song with synthesizers.",
      "paper": "#d5f0d8",
      "ids": [
       "casa",
@@ -102,8 +97,8 @@
     },
     {
      "id": "dakar-addis",
-     "name": "Dakar to Addis, late",
-     "note": "A nightclub singer and a hotel band, neither in a rush to go home.",
+     "name": "Dakar and Addis Ababa",
+     "note": "A nightclub singer and a hotel band, both from the seventies.",
      "paper": "#ffe2a8",
      "ids": [
       "amara",
@@ -113,7 +108,7 @@
     {
      "id": "chicago-detroit",
      "name": "Chicago and Detroit",
-     "note": "A planetarium, a balladeer and a man with a sitar.",
+     "note": "Two Chicago horn players, and a folk singer who played sitar for Motown.",
      "paper": "#dbe2ee",
      "ids": [
       "skies",
@@ -123,8 +118,8 @@
     },
     {
      "id": "grey-europe",
-     "name": "Under grey skies",
-     "note": "Yorkshire and Amsterdam. Bring a coat.",
+     "name": "England and Amsterdam",
+     "note": "Songs from 1971, and a trio from 2014.",
      "paper": "#e6e0f0",
      "ids": [
       "howe",
@@ -139,7 +134,7 @@
     {
      "id": "own-press",
      "name": "Did it themselves",
-     "note": "The musicians put these out, so nobody could tell them no.",
+     "note": "Cowell co-founded his label. Ted Lucas made his up.",
      "paper": "#ffe9b8",
      "ids": [
       "musa",
@@ -148,8 +143,8 @@
     },
     {
      "id": "rescuers",
-     "name": "The rescuers",
-     "note": "Numero, Mr Bongo, BBE, Analog Africa, Awesome Tapes. If you see the name, pull it out and look.",
+     "name": "Reissue labels",
+     "note": "Numero, Mr Bongo, BBE, Analog Africa and Awesome Tapes From Africa. All worth knowing by name.",
      "paper": "#d9eef0",
      "ids": [
       "howe",
@@ -162,7 +157,7 @@
     {
      "id": "mfm",
      "name": "Music From Memory",
-     "note": "One of theirs, and one they helped people find.",
+     "note": "One they released, and one whose song they put on a compilation.",
      "paper": "#e4f3d3",
      "ids": [
       "clouds",
@@ -171,8 +166,8 @@
     },
     {
      "id": "big-company",
-     "name": "Big company, odd corner",
-     "note": "JVC and Warner Japan, when nobody upstairs was looking.",
+     "name": "Major labels in Japan",
+     "note": "JVC and Warner Music Japan.",
      "paper": "#f4dcec",
      "ids": [
       "morning",
@@ -181,8 +176,8 @@
     },
     {
      "id": "well-cut",
-     "name": "For the good system",
-     "note": "Cut and pressed by people who fuss.",
+     "name": "Good pressings",
+     "note": "Kevin Gray, Josh Bonati, Analogue Productions, and one cut at 45rpm.",
      "paper": "#e9e9e3",
      "ids": [
       "spirit",
@@ -199,7 +194,7 @@
     {
      "id": "isc",
      "name": "In Sheep’s Clothing",
-     "note": "A listening bar’s worth of taste, out of Los Angeles.",
+     "note": "A listening-culture site from Los Angeles.",
      "paper": "#fbe3cf",
      "ids": [
       "musa",
@@ -211,7 +206,7 @@
     {
      "id": "ad",
      "name": "Aquarium Drunkard",
-     "note": "Patient people with long memories.",
+     "note": "A long-running music journal.",
      "paper": "#dcecd6",
      "ids": [
       "lucas",
@@ -220,26 +215,16 @@
      ]
     },
     {
-     "id": "one-person",
-     "name": "One person swears by it",
-     "note": "No crowd behind these. Sometimes that’s the better sign.",
-     "paper": "#ffd6d0",
-     "ids": [
-      "spirit",
-      "topology",
-      "skies"
-     ]
-    },
-    {
      "id": "label-word",
-     "name": "The label’s own word",
-     "note": "They sell it, so squint a little. They also went and found it.",
+     "name": "The labels themselves",
+     "note": "They reissued these, so they have something to sell. They also did the digging.",
      "paper": "#d7e3f7",
      "ids": [
       "amara",
       "howe",
       "brasileira",
-      "topology"
+      "topology",
+      "wede"
      ]
     }
    ]
@@ -259,7 +244,7 @@
    "title": "Rubisa Patrol",
    "url": "https://insheepsclothinghifi.com/album/art-lande-mark-isham-bill-douglass-glenn-cronkhite-rubisa-patrol/",
    "where": "In Sheep’s Clothing",
-   "why": "Bamboo flute and a great deal of air. ECM, 1976.",
+   "why": "ECM, 1976, with bamboo flute.",
    "added": "2026-12-31"
   },
   {
@@ -291,7 +276,7 @@
    "title": "Desert Fairy Princess",
    "url": "https://insheepsclothinghifi.com/album/adele-sebastian-desert-fairy-princess/",
    "where": "In Sheep’s Clothing",
-   "why": "The title got me. So did finding a flute in charge.",
+   "why": "A jazz record led by a flute player.",
    "added": "2026-12-31"
   },
   {
@@ -331,7 +316,7 @@
    "title": "Ichiko",
    "url": "https://insheepsclothinghifi.com/jvc-music-interior/",
    "where": "In Sheep’s Clothing",
-   "why": "Another from that guide. Nobody seems to mention her enough.",
+   "why": "Another from that JVC guide.",
    "added": "2026-12-31"
   },
   {
@@ -355,7 +340,7 @@
    "title": "Desert Marauders",
    "url": "https://www.nts.live/shows/pentagon-faceslap/episodes/pentagon-faceslap-23rd-november-2024",
    "where": "NTS Radio",
-   "why": "Second time his name came up while I was looking.",
+   "why": "From the same show. He also made Rubisa Patrol.",
    "added": "2026-12-31"
   },
   {
@@ -379,7 +364,7 @@
    "title": "Blow Up",
    "url": "https://lightintheattic.net/products/blow-up",
    "where": "Light in the Attic",
-   "why": "Another Suzuki, another bassist. No relation that I know of.",
+   "why": "Another Japanese bassist called Suzuki. No relation that I know of.",
    "added": "2026-12-31"
   },
   {
@@ -387,7 +372,7 @@
    "title": "Mário Castro Neves & Samba S.A.",
    "url": "https://mrbongo.bandcamp.com/album/m-rio-castro-neves-samba-s-a",
    "where": "Mr Bongo",
-   "why": "Brazil again, sunnier side of the street.",
+   "why": "Another Brazilian reissue from Mr Bongo.",
    "added": "2026-12-31"
   },
   {
@@ -395,7 +380,7 @@
    "title": "Num Dia Azul",
    "url": "https://beatcaffeine.com/uks-mr-bongo-reissues-two-essential-brazilian-gems/",
    "where": "Beat Caffeine",
-   "why": "A Mr Bongo reissue I’d never heard of.",
+   "why": "One of two Brazilian reissues from Mr Bongo.",
    "added": "2026-12-31"
   },
   {
@@ -403,7 +388,7 @@
    "title": "The New Folk Sound of Terry Callier",
    "url": "https://aquariumdrunkard.com/2018/10/10/the-new-folk-sound-of-terry-callier/",
    "where": "Aquarium Drunkard",
-   "why": "A folk record with two basses on it. Sits right between Ted Lucas and Phil Cohran.",
+   "why": "A folk record with two basses on it.",
    "added": "2026-12-31"
   },
   {
@@ -411,7 +396,7 @@
    "title": "Spirit of France",
    "url": "https://aquariumdrunkard.com/2023/03/07/spirit-of-france/",
    "where": "Aquarium Drunkard",
-   "why": "A compilation from a corner I know nothing about.",
+   "why": "A compilation.",
    "added": "2026-12-31"
   }
  ],
@@ -464,7 +449,7 @@
    ],
    [
     "Aketa’s Disk",
-    "Tiny Japanese runs, numbers start AD. If you see one, ask the price sitting down."
+    "Tiny Japanese runs, and expensive. Numbers start AD."
    ]
   ],
   "names": [
@@ -516,7 +501,7 @@
    [
     "In Sheep’s Clothing",
     "https://insheepsclothinghifi.com/",
-    "Listening-culture people from Los Angeles. Write-ups on single albums, and guides worth a whole evening. Four of the records out front came from them."
+    "From Los Angeles. Write-ups of single albums, and long guides. Four of the records out front came from them."
    ],
    [
     "Tokyo Jazz Joints",
@@ -526,17 +511,17 @@
    [
     "Aquarium Drunkard",
     "https://aquariumdrunkard.com/",
-    "A long-running music journal with a soft spot for the overlooked. Some pieces are for subscribers."
+    "A long-running music journal. Some pieces are for subscribers."
    ],
    [
     "NTS Radio",
     "https://www.nts.live/shows/john-gomez",
-    "John Gómez’s show, for Brazil and further out."
+    "John Gómez’s show. He compiled Outro Tempo."
    ],
    [
     "The Vinyl Factory",
     "https://www.thevinylfactory.com/features/free-modern-jazz-japan-in-pictures",
-    "Tony Higgins on fifteen Japanese jazz records. Most of a back room by itself."
+    "Tony Higgins on fifteen Japanese jazz records."
    ],
    [
     "BBE",
@@ -546,17 +531,17 @@
    [
     "Mr Bongo",
     "https://www.mrbongo.com/",
-    "Brazil, mostly, done with care."
+    "Reissues, mostly Brazilian."
    ],
    [
     "Analog Africa",
     "https://analogafrica.bandcamp.com/",
-    "They go and find the musicians."
+    "African reissues. They track down the musicians."
    ],
    [
     "Numero Group",
     "https://numerogroup.com/",
-    "The patron saints of records that nearly didn’t happen."
+    "Reissues of records that were overlooked the first time."
    ],
    [
     "Light in the Attic",

@@ -178,11 +178,10 @@ const link=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<
 const slip=id=>{const b=DATA.back.find(x=>x.title===DATA.tucked[id]);return b?`<aside class="slip"><h3 class="hand">Tucked behind this one</h3><p>${esc(b.title)}${b.artist!==b.title?', '+esc(b.artist):''}. ${esc(b.why)}</p><small>From the back room, so I haven’t fully researched it.</small>${link(b.url,'Seen at '+b.where)}</aside>`:''};
 function writeNotes(r){
   const b=r.buy,h=r.hear,q=[
-   ['Why do people hold on to it?',`<p>${esc(r.why)}</p>`],
-   ['Where do I start?',`<p>${esc(r.start)}</p>`],
-   ['What should I listen for on a good system?',`<p>${esc(r.system)}</p>`],
-   ['When would I put it on?',`<p>${esc(r.when)}</p>`],
-   ['Which one do I buy, and for how much?',`<p class="price">${esc(b.fair)}</p><p><b>${esc(b.status)}.</b> ${esc(b.look)}</p><p>${esc(b.more)}</p>${b.unsure?`<p><b>Not sure:</b> ${esc(b.unsure)}</p>`:''}<p>${b.shop?link(b.shop.url,'See it at '+b.shop.name)+'<br>':''}<small>Prices checked ${day(b.checked)}. They move.</small></p>`]];
+   ['The story',`<p>${esc(r.why)}</p>`],
+   ['Where to start',`<p>${esc(r.start)}</p>`],
+   ['On a good system',`<p>${esc(r.system)}</p>`],
+   ['Buying a copy',`<p class="price">${esc(b.fair)}</p><p><b>${esc(b.status)}.</b> ${esc(b.look)}</p><p>${esc(b.more)}</p>${b.unsure?`<p><b>Not sure:</b> ${esc(b.unsure)}</p>`:''}<p>${b.shop?link(b.shop.url,'See it at '+b.shop.name)+'<br>':''}<small>Prices checked ${day(b.checked)}. They move.</small></p>`]];
   const band=document.createElement('div');band.className='band';band.id='band';
   band.innerHTML=`<h2>${esc(r.title)}</h2><p class="artist">${esc(r.artist)}${r.native?` <span lang="ja">${esc(r.native)}</span>`:''}</p>
    <dl><dt>Made</dt><dd>${esc(r.year)}</dd><dt>Look for</dt><dd>${esc(r.label)}, ${esc(r.cat)}</dd><dt>Sent by</dt>${r.led.map(l=>`<dd>${link(l.url,l.who)}<small>${esc(l.said)}</small></dd>`).join('')}</dl>
@@ -190,7 +189,7 @@ function writeNotes(r){
   leaf.innerHTML=`<div class="told"><p>${esc(r.sound)}</p><ul class="ask">${q.map(([t,a],i)=>`<li><button type="button" aria-expanded="false" aria-controls="a${i}">${t}</button><div class="fold" id="a${i}"><div>${a}</div></div></li>`).join('')}</ul></div>`;
   inner.innerHTML='';leaf.prepend(band);seat();
   $('outer').innerHTML=`<div style="--o:${r.look.obi};--oi:${r.look.obiInk}">${front(r)}</div>`;
-  $('loose').innerHTML=`<div class="on"><h3 class="hand">If that’s doing it for you</h3>${r.to.map(([to,why,t])=>{const o=R.get(to);return`<a href="#${to}" data-from="${r.id}" data-why="${esc(why)}"><span class="mini">${svg(to)}</span><span>${esc(t)}<b>${esc(o.title)}, ${esc(o.artist)}</b></span></a>`}).join('')}</div>${slip(r.id)}<p class="dates">On the shelves since ${day(r.added)}.</p>`;
+  $('loose').innerHTML=`<div class="on"><h3 class="hand">If you like this one</h3>${r.to.map(([to,why,t])=>{const o=R.get(to);return`<a href="#${to}" data-from="${r.id}" data-why="${esc(why)}"><span class="mini">${svg(to)}</span><span>${esc(t)}<b>${esc(o.title)}, ${esc(o.artist)}</b></span></a>`}).join('')}</div>${slip(r.id)}<p class="dates">On the shelves since ${day(r.added)}.</p>`;
   $('shut').innerHTML=`<button type="button" class="btn full" data-back>Close it up</button><button type="button" class="btn keep" data-id="${r.id}"></button>`;
   setKeep($('shut').querySelector('.keep'),r.id);jacket.dataset.id=r.id;
 }
@@ -284,7 +283,7 @@ $('scraps').innerHTML=DATA.back.map(b=>`<li><b>${esc(b.title)}</b>${b.artist!==b
 function drawShelf(){
   const k=keptList(),n=shelfWords();
   $('v-shelf').innerHTML=`<h1>Your shelf</h1>`+(k.length?`<div class="rail">${k.map((r,i)=>`<a href="#${r.id}"><span style="${i%2?`background:${r.look.room};color:${r.look.ink}`:`background:${r.look.obi};color:${r.look.obiInk}`};height:${[284,278,286,280][i%4]}px"><b>${esc(r.title)}</b>${esc(r.artist)}</span></a>`).join('')}</div><a class="btn full" href="#at-a-shop">Take these to a shop</a>`
-   :`<p class="lead">${shelf.where==='starting'?'':'Nothing here yet. When something out front gets you, keep it, and it’ll be waiting here.'}</p><a class="btn full" href="#">See what’s playing</a>`)+`<p class="note">${esc(n)}</p>`+(shelf.key&&shelf.where!=='device'&&k.length?`<p class="note" style="margin-top:22px">To see the same shelf on your Mac or phone, send yourself this shop’s private link and open it there once. After that they stay in step.</p><button type="button" class="btn" id="share-shelf" style="margin-top:14px">Send my shelf to another device</button><input id="shelf-link" class="link" readonly hidden aria-label="Private shelf link">`:'');
+   :`<p class="lead">${shelf.where==='starting'?'':'Nothing here yet. Keep a record and it’ll show up here.'}</p><a class="btn full" href="#">See what’s playing</a>`)+`<p class="note">${esc(n)}</p>`+(shelf.key&&shelf.where!=='device'&&k.length?`<p class="note" style="margin-top:22px">To see the same shelf on your Mac or phone, send yourself this shop’s private link and open it there once. After that they stay in step.</p><button type="button" class="btn" id="share-shelf" style="margin-top:14px">Send my shelf to another device</button><input id="shelf-link" class="link" readonly hidden aria-label="Private shelf link">`:'');
 }
 $('v-shelf').addEventListener('click',e=>{const b=e.target.closest('#share-shelf');if(b)shareShelf(b)});
 let grip='list',openRow='';
