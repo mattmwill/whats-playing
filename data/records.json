@@ -31,7 +31,6 @@
    "note": "Apple’s version runs 13 tracks. The LP is nine."
   },
   "sound": "Nine composed pieces for piano, drawing on jazz, classical and African music. On one of them he adds kalimba and electric piano.",
-  "why": "Cowell co-founded Strata-East so musicians could own their records. He dedicated this one to his father, who died that year. DownBeat gave it five stars.",
   "start": "Equipoise, the second track, which became his signature tune. Then Travelin’ Man, the one with kalimba and electric piano.",
   "system": "Kevin Gray mastered this pressing from the original tapes. It’s one piano for nearly the whole record, so listen to how each note fades.",
   "buy": {
@@ -61,13 +60,13 @@
    ],
    [
     "spirit",
-    "the bass player",
-    "Cecil McBee, who plays bass on this, also made a record for Cowell’s label."
+    "the same studio",
+    "Cecil McBee plays bass on this. Five months after Musa, he recorded his own Strata-East album in the same studio."
    ],
    [
     "topology",
-    "a Hutcherson session",
-    "Cowell and Harold Land both play on Bobby Hutcherson’s Medina."
+    "Max Roach",
+    "Cowell and Harold Land recorded together in 1969. They’d both come through Max Roach’s bands, thirteen years apart."
    ],
    [
     "morning",
@@ -75,7 +74,65 @@
     "Yoshio Suzuki played with Stan Getz. So did Cowell."
    ]
   ],
-  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/21/70/d5217051-3c92-7ec6-790b-770833a01727/118206.jpg/{s}x{s}bb.jpg"
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/21/70/d5217051-3c92-7ec6-790b-770833a01727/118206.jpg/{s}x{s}bb.jpg",
+  "placard": {
+   "text": [
+    {
+     "t": "Cowell grew up in Toledo, Ohio, where his parents ran a motel that took in Black musicians on tour. When he was six, Art Tatum, a family friend, sat down and played the piano in their house.",
+     "s": [
+      2
+     ]
+    },
+    {
+     "t": "By the time of this record he was 32. Two years earlier he and the trumpeter Charles Tolliver had started [[strata|Strata-East]], after they couldn’t find a label that would pay what they thought was a fair advance. They’d met in [[roach|Max Roach]]’s band.",
+     "s": [
+      2
+     ]
+    },
+    {
+     "t": "Inside the cover he lists the year he wrote each piece. They run from 1958, when he was a teenager, to 1972. Equipoise is from 1968, and Roach’s band recorded it that year. Emil Danenberg is named after his piano teacher at Oberlin.",
+     "s": [
+      1,
+      3,
+      4
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Record sleeve, Discogs",
+     "url": "https://www.discogs.com/release/33558174-Stanley-Cowell-Musa-Ancestral-Streams",
+     "gave": "The studio, the dates and the year each piece was written"
+    },
+    {
+     "name": "Obituary, Artdaily",
+     "url": "https://artdaily.com/news/131308/Stanley-Cowell--jazz-pianist-with-a-wide-range--dies-at-79",
+     "gave": "His childhood, and how the label began"
+    },
+    {
+     "name": "Obituary, WBGO",
+     "url": "https://www.wbgo.org/post/stanley-cowell-pianist-composer-and-educator-kaleidoscopic-view-jazz-dead-79",
+     "gave": "Max Roach’s band and Equipoise"
+    },
+    {
+     "name": "Audiophile Audition",
+     "url": "https://www.audaud.com/stanley-cowell-musa-ancestral-streams-mack-avenue/",
+     "gave": "His teacher"
+    }
+   ],
+   "made": {
+    "t": "December 10 and 11, 1973, at Minot Studios in White Plains, New York",
+    "s": [
+     1
+    ]
+   }
+  },
+  "players": [
+   [
+    "[[cowell|Stanley Cowell]]",
+    "piano, and [[thumb|thumb piano]] with electric piano on Travelin’ Man"
+   ]
+  ]
  },
  {
   "id": "skies",
@@ -103,7 +160,6 @@
    "apple": "https://music.apple.com/us/album/african-skies/1842443836"
   },
   "sound": "Two harps, two double basses, violin, hand percussion and voices, with Cohran on horn and Frankiphone, a thumb piano he electrified himself. It’s slow, and it’s more about the group than solos.",
-  "why": "Cohran played in Sun Ra’s Arkestra, then went his own way in Chicago. He wrote this for the Adler Planetarium in 1993. It didn’t come out on vinyl until 2010, in a run of a thousand, and those were going for $500 and up before this pressing.",
   "start": "White Nile, which runs ten minutes. Then Cohran Blues.",
   "system": "There are two double basses playing at once. Try to follow each one. Josh Bonati cut this pressing from the original digital tape.",
   "buy": {
@@ -137,8 +193,8 @@
    ],
    [
     "spirit",
-    "Chicago",
-    "Chico Freeman is a Chicago horn player too. This one is mostly ballads."
+    "the AACM",
+    "Cohran helped start the AACM in Chicago. Chico Freeman joined it as a student."
    ],
    [
     "wede",
@@ -146,7 +202,99 @@
     "There’s no singer out front here either. The keyboards carry the tunes."
    ]
   ],
-  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0d/e0/12/0de012bc-8050-c31e-2278-fd2fcd089463/2150.jpg/{s}x{s}bb.jpg"
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0d/e0/12/0de012bc-8050-c31e-2278-fd2fcd089463/2150.jpg/{s}x{s}bb.jpg",
+  "placard": {
+   "text": [
+    {
+     "t": "Cohran moved to Chicago from St. Louis in 1953. He played trumpet in Sun Ra’s Arkestra from 1959, and when the band left for New York in 1961, he stayed.",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "In 1965 he helped found the [[aacm|AACM]]. Two years later he opened the Affro-Arts Theater, with concerts, music lessons and dance classes. Maurice White of [[ewf|Earth, Wind & Fire]] wrote that it’s where he first saw a kalimba, a kind of [[thumb|thumb piano]].",
+     "s": [
+      2,
+      1,
+      3
+     ]
+    },
+    {
+     "t": "The planetarium asked him for this music to go with a show about astronomy in Africa, using pictures from observatories there. It was Sun Ra who’d encouraged him to visit the planetarium. The Frankiphone, his electric thumb piano, is named after his mother.",
+     "s": [
+      1,
+      4,
+      2
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Torn Light Records, Chicago",
+     "url": "https://www.tornlightrecords.com/connected-to-the-cosmos-kelan-phil-cohran-african-skies-and-community-building-in-chicago/",
+     "gave": "His life in Chicago, the theater and the commission"
+    },
+    {
+     "name": "Obituary, The Vinyl Factory",
+     "url": "https://thevinylfactory.com/features/artistic-heritage-kelan-phil-cohran-obituary/",
+     "gave": "Sun Ra, the AACM and the Frankiphone"
+    },
+    {
+     "name": "Sun Ra newsletter",
+     "url": "https://sunra.substack.com/p/phil-cohran",
+     "gave": "Maurice White and the kalimba"
+    },
+    {
+     "name": "Review, HHV Mag",
+     "url": "https://www.hhv-mag.com/review/kelan-philip-cohran-legacy-african-skies/?lang=en",
+     "gave": "The planetarium show"
+    },
+    {
+     "name": "Review, South Side Weekly",
+     "url": "https://southsideweekly.com/white-nile/",
+     "gave": "Who played, and the 2010 release"
+    }
+   ],
+   "made": {
+    "t": "1993, for the Adler Planetarium in Chicago. Not released until 2010",
+    "s": [
+     1,
+     5
+    ]
+   },
+   "open": [
+    {
+     "t": "Whether Sun Ra lived to see it. He died in 1993, and the record is dedicated to him. One review says it was recorded a few weeks before his death. Another says it comes from a tribute concert held after it.",
+     "s": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  "players": [
+   [
+    "Phil Cohran",
+    "trumpet, harp, violin-uke, [[thumb|Frankiphone]], voice"
+   ],
+   [
+    "Malik Cohran",
+    "guitar, flute, bass"
+   ],
+   [
+    "Oscar Brown III",
+    "flute, bass"
+   ],
+   [
+    "Josefe Maria Verna",
+    "flute, harp, trombone"
+   ],
+   [
+    "Aquilla Sadalla",
+    "voice, bass clarinet"
+   ]
+  ]
  },
  {
   "id": "brasileira",
@@ -378,7 +526,7 @@
    "obi": "#141414",
    "obiInk": "#ffffff"
   },
-  "line": "A young Japanese pianist with a veteran Los Angeles tenor player. The first pressing was five hundred copies.",
+  "line": "A Japanese pianist in his early thirties and a Los Angeles tenor player thirty years into his career.",
   "led": [
    {
     "who": "BBE, J Jazz Masterclass",
@@ -390,7 +538,6 @@
    "apple": "https://music.apple.com/us/album/topology/1463842224"
   },
   "sound": "Acoustic jazz with strong tunes. Dragon Dance opens with a long stretch of solo piano before the band comes in.",
-  "why": "Harold Land had played with Max Roach and Clifford Brown thirty years before this. Terashita was in his early thirties, and wrote five of the six tunes. It first came out on Aketa’s Disk, a tiny Japanese label, and BBE reissued it.",
   "start": "Dragon Dance. If you want something slower, World Peace, a ballad Land wrote.",
   "system": "BBE spread it over two records at 45rpm. The solo piano that opens Dragon Dance is a good place to hear it.",
   "buy": {
@@ -423,8 +570,8 @@
    ],
    [
     "musa",
-    "a Hutcherson session",
-    "Harold Land and Stanley Cowell both play on Bobby Hutcherson’s Medina. This is Cowell by himself."
+    "Max Roach",
+    "Land and Stanley Cowell recorded together in 1969. They’d both come through Max Roach’s bands, thirteen years apart."
    ],
    [
     "morning",
@@ -433,7 +580,95 @@
    ]
   ],
   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3a/e1/91/3ae19153-82b7-dcf5-c92d-993d7792a541/193483865201.jpg/{s}x{s}bb.jpg",
-  "strip": "Terashita meets Harold Land"
+  "strip": "Terashita meets Harold Land",
+  "placard": {
+   "text": [
+    {
+     "t": "Terashita was in his early thirties and had made one album of his own, Great Harvest, in 1978. He wrote five of the six tunes on this one.",
+     "s": [
+      2
+     ]
+    },
+    {
+     "t": "[[land|Harold Land]] was 55. Thirty years before, he’d joined the quintet that Clifford Brown and [[roach|Max Roach]] led together. After two years he left to be near his family in Los Angeles, and he stayed there.",
+     "s": [
+      3,
+      4
+     ]
+    },
+    {
+     "t": "From 1983 he was in the Timeless All Stars, a group that toured Japan. World Peace is the one tune here that he wrote.",
+     "s": [
+      4,
+      2
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Record sleeve, Discogs",
+     "url": "https://www.discogs.com/release/14130502-Makoto-Terashita-Meets-Harold-Land-Topology",
+     "gave": "The date, and who played"
+    },
+    {
+     "name": "Reissue notes, Soundohm",
+     "url": "https://www.soundohm.com/product/topology",
+     "gave": "Terashita’s age, his first album and who wrote what"
+    },
+    {
+     "name": "All About Jazz",
+     "url": "https://www.allaboutjazz.com/musicians/harold-land",
+     "gave": "Land’s years with Brown and Roach"
+    },
+    {
+     "name": "Los Angeles Jazz Society",
+     "url": "https://lajazz.org/harold-land-1991",
+     "gave": "The Timeless All Stars"
+    }
+   ],
+   "made": {
+    "t": "June 11, 1984",
+    "s": [
+     1
+    ]
+   },
+   "open": [
+    {
+     "t": "How the two of them met, and which studio they used. The reissue booklet has interviews with Terashita and with Shoji Aketagawa, so the answers may be in there. I haven’t read it.",
+     "s": [
+      1
+     ]
+    },
+    {
+     "t": "The year. The reissue notes give June 11, 1984 in one place and 1983 in another.",
+     "s": [
+      2
+     ]
+    }
+   ]
+  },
+  "players": [
+   [
+    "Makoto Terashita",
+    "piano"
+   ],
+   [
+    "[[land|Harold Land]]",
+    "tenor saxophone"
+   ],
+   [
+    "Yasushi Yoneki",
+    "bass"
+   ],
+   [
+    "Mike Reznikoff",
+    "drums"
+   ],
+   [
+    "Takayuki Koizumi",
+    "percussion"
+   ]
+  ]
  },
  {
   "id": "spirit",
@@ -470,8 +705,7 @@
     "url": "https://music.apple.com/us/album/destinys-dance/1760373177"
    }
   },
-  "sound": "Saxophone, piano, bass and drums. John Hicks is on piano and Cecil McBee is on bass.",
-  "why": "Philip Arneill photographs Japan’s jazz listening bars. He heard Close to You Alone at Mingus in Hiroshima, then again at No Room For Squares in Tokyo, and it became one of his five favourites.",
+  "sound": "Tenor saxophone with piano, bass and drums. Nearly all of it is slow.",
   "start": "Close to You Alone, nearly nine minutes. Then Autumn in New York.",
   "system": "Audiophile labels have reissued this more than once. Listen to Cecil McBee’s bass.",
   "buy": {
@@ -498,8 +732,8 @@
   "to": [
    [
     "musa",
-    "the bass player",
-    "Cecil McBee, the bassist on Spirit Sensitive, also recorded for the label Stanley Cowell co-founded."
+    "the same studio",
+    "Cecil McBee made his first album for Strata-East in the studio where Cowell recorded this."
    ],
    [
     "casa",
@@ -517,7 +751,93 @@
     "An English singer, but her producer was a jazz pianist and you can hear it in the chords."
    ]
   ],
-  "cover": "https://coverartarchive.org/release-group/37de2a0b-7aef-4492-ad31-ec9bd033ed4f/front-{s}"
+  "cover": "https://coverartarchive.org/release-group/37de2a0b-7aef-4492-ad31-ec9bd033ed4f/front-{s}",
+  "placard": {
+   "text": [
+    {
+     "t": "Freeman’s father and two of his uncles were jazz musicians in Chicago. He remembers hearing his father, Von, at the Regal Theater when he was five.",
+     "s": [
+      2
+     ]
+    },
+    {
+     "t": "He went to Northwestern on a mathematics scholarship and came out with a music degree. While he was there he joined the [[aacm|AACM]], an association of Chicago musicians that [[skies|Phil Cohran]] had helped found in 1965.",
+     "s": [
+      2,
+      3
+     ]
+    },
+    {
+     "t": "In the seventies he moved to New York, where musicians were running their own concerts in lofts. Bob Cummins owned India Navigation, and he engineered this record himself. Freeman said years later that Cummins “just believed in my voice.”",
+     "s": [
+      2,
+      4,
+      1
+     ]
+    },
+    {
+     "t": "The bassist, [[mcbee|Cecil McBee]], wrote Close to You Alone.",
+     "s": [
+      5
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Reissue notes, Zashabuti",
+     "url": "https://zashabuti.com/product/chico-freeman-spirit-sensitive-lp-album-ltd",
+     "gave": "The studio, the dates and who played when"
+    },
+    {
+     "name": "New York City Jazz Record, November 2025",
+     "url": "https://nycjazzrecord.com/wp-content/uploads/2025/10/8-9.pdf",
+     "gave": "His family, Northwestern and New York"
+    },
+    {
+     "name": "Obituary, The Vinyl Factory",
+     "url": "https://thevinylfactory.com/features/artistic-heritage-kelan-phil-cohran-obituary/",
+     "gave": "How the AACM started"
+    },
+    {
+     "name": "Chico Freeman interview, Jazz Weekly",
+     "url": "https://jazzweekly.com/?p=16506",
+     "gave": "What he said about Cummins"
+    },
+    {
+     "name": "Spirit Sensitive, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Spirit_Sensitive",
+     "gave": "Who wrote each tune"
+    }
+   ],
+   "made": {
+    "t": "October 1978 and January 1979, at India Navigation’s studio in New York",
+    "s": [
+     1
+    ]
+   }
+  },
+  "players": [
+   [
+    "Chico Freeman",
+    "saxophone"
+   ],
+   [
+    "John Hicks",
+    "piano"
+   ],
+   [
+    "[[mcbee|Cecil McBee]]",
+    "bass"
+   ],
+   [
+    "Billy Hart",
+    "drums, January"
+   ],
+   [
+    "Famoudou Don Moye",
+    "drums, October"
+   ]
+  ]
  },
  {
   "id": "casa",

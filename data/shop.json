@@ -1,13 +1,13 @@
 {
  "order": [
   "musa",
+  "spirit",
+  "topology",
   "skies",
-  "brasileira",
   "clouds",
   "morning",
-  "topology",
-  "spirit",
   "casa",
+  "brasileira",
   "amara",
   "wede",
   "lucas",
@@ -15,216 +15,50 @@
  ],
  "sections": [
   {
-   "wall": "How it was made",
+   "wall": "Crates",
    "cards": [
     {
-     "id": "nearly-lost",
-     "name": "Nearly lost",
-     "note": "One came off a single cassette. One was in the shops for a month. One started as five hundred copies.",
-     "paper": "#fff3c9",
-     "ids": [
-      "wede",
-      "howe",
-      "topology"
-     ]
-    },
-    {
-     "id": "by-themselves",
-     "name": "Played alone",
-     "note": "One musician on the whole record.",
-     "paper": "#dfe3ff",
-     "ids": [
-      "musa",
-      "morning"
-     ]
-    },
-    {
-     "id": "in-days",
-     "name": "Done in days",
-     "note": "Two days for one, three for the other.",
-     "paper": "#ffd9c2",
-     "ids": [
-      "musa",
-      "clouds"
-     ]
-    },
-    {
-     "id": "home-built",
-     "name": "Handmade instruments",
-     "note": "An electrified thumb piano, and a percussion group who make everything they play.",
-     "paper": "#d8efdc",
-     "ids": [
-      "skies",
-      "brasileira"
-     ]
-    },
-    {
-     "id": "cowell",
-     "name": "Around Stanley Cowell",
-     "note": "His own record, one with a bassist who recorded for his label, and one by a tenor player he worked with.",
-     "paper": "#e2ecf2",
+     "id": "small-labels",
+     "name": "Jazz on small labels",
+     "note": "Strata-East, India Navigation, Aketa’s Disk and a planetarium.",
+     "paper": "#f4efe2",
      "ids": [
       "musa",
       "spirit",
-      "topology"
-     ]
-    }
-   ]
-  },
-  {
-   "wall": "From where",
-   "cards": [
-    {
-     "id": "japan",
-     "name": "Japan",
-     "note": "Two made there, and one a Tokyo pianist made in Rio.",
-     "paper": "#ffdcdc",
-     "ids": [
-      "topology",
-      "morning",
-      "casa"
-     ]
-    },
-    {
-     "id": "brazil",
-     "name": "Brazil",
-     "note": "Jobim’s songs in his own house, and indigenous song with synthesizers.",
-     "paper": "#d5f0d8",
-     "ids": [
-      "casa",
-      "brasileira"
-     ]
-    },
-    {
-     "id": "dakar-addis",
-     "name": "Dakar and Addis Ababa",
-     "note": "A nightclub singer and a hotel band, both from the seventies.",
-     "paper": "#ffe2a8",
-     "ids": [
-      "amara",
-      "wede"
-     ]
-    },
-    {
-     "id": "chicago-detroit",
-     "name": "Chicago and Detroit",
-     "note": "Two Chicago horn players, and a folk singer who played sitar for Motown.",
-     "paper": "#dbe2ee",
-     "ids": [
-      "skies",
-      "spirit",
-      "lucas"
-     ]
-    },
-    {
-     "id": "grey-europe",
-     "name": "England and Amsterdam",
-     "note": "Songs from 1971, and a trio from 2014.",
-     "paper": "#e6e0f0",
-     "ids": [
-      "howe",
-      "clouds"
-     ]
-    }
-   ]
-  },
-  {
-   "wall": "On the label",
-   "cards": [
-    {
-     "id": "own-press",
-     "name": "Did it themselves",
-     "note": "Cowell co-founded his label. Ted Lucas made his up.",
-     "paper": "#ffe9b8",
-     "ids": [
-      "musa",
-      "lucas"
-     ]
-    },
-    {
-     "id": "rescuers",
-     "name": "Reissue labels",
-     "note": "Numero, Mr Bongo, BBE, Analog Africa and Awesome Tapes From Africa. All worth knowing by name.",
-     "paper": "#d9eef0",
-     "ids": [
-      "howe",
-      "brasileira",
-      "topology",
-      "amara",
-      "wede"
-     ]
-    },
-    {
-     "id": "mfm",
-     "name": "Music From Memory",
-     "note": "One they released, and one whose song they put on a compilation.",
-     "paper": "#e4f3d3",
-     "ids": [
-      "clouds",
-      "brasileira"
-     ]
-    },
-    {
-     "id": "big-company",
-     "name": "Major labels in Japan",
-     "note": "JVC and Warner Music Japan.",
-     "paper": "#f4dcec",
-     "ids": [
-      "morning",
-      "casa"
-     ]
-    },
-    {
-     "id": "well-cut",
-     "name": "Good pressings",
-     "note": "Kevin Gray, Josh Bonati, Analogue Productions, and one cut at 45rpm.",
-     "paper": "#e9e9e3",
-     "ids": [
-      "spirit",
-      "musa",
       "topology",
       "skies"
      ]
-    }
-   ]
-  },
-  {
-   "wall": "On whose word",
-   "cards": [
+    },
     {
-     "id": "isc",
-     "name": "In Sheep’s Clothing",
-     "note": "A listening-culture site from Los Angeles.",
-     "paper": "#fbe3cf",
+     "id": "quiet",
+     "name": "Quiet records",
+     "note": "An improvised trio, a bassist by himself, and Jobim’s songs in Jobim’s house.",
+     "paper": "#f4efe2",
      "ids": [
-      "musa",
-      "skies",
-      "casa",
-      "morning"
+      "clouds",
+      "morning",
+      "casa"
      ]
     },
     {
-     "id": "ad",
-     "name": "Aquarium Drunkard",
-     "note": "A long-running music journal.",
-     "paper": "#dcecd6",
-     "ids": [
-      "lucas",
-      "wede",
-      "musa"
-     ]
-    },
-    {
-     "id": "label-word",
-     "name": "The labels themselves",
-     "note": "They reissued these, so they have something to sell. They also did the digging.",
-     "paper": "#d7e3f7",
+     "id": "africa-brazil",
+     "name": "Africa and Brazil",
+     "note": "Dakar, Addis Ababa and Brazil, 1973 to 1988.",
+     "paper": "#f4efe2",
      "ids": [
       "amara",
-      "howe",
-      "brasileira",
-      "topology",
-      "wede"
+      "wede",
+      "brasileira"
+     ]
+    },
+    {
+     "id": "songwriters",
+     "name": "Songwriters",
+     "note": "Ted Lucas in Detroit and Catherine Howe in England. Both records came and went in the seventies.",
+     "paper": "#f4efe2",
+     "ids": [
+      "lucas",
+      "howe"
      ]
     }
    ]

@@ -1,0 +1,443 @@
+[
+ {
+  "id": "cowell",
+  "name": "Stanley Cowell",
+  "what": "Pianist, 1941 to 2020. Born in Toledo, Ohio.",
+  "seen": [
+   [
+    "musa",
+    "By himself, playing his own pieces."
+   ],
+   [
+    {
+     "back": "Medina"
+    },
+    "Piano, and he wrote two of the tunes."
+   ],
+   [
+    "spirit",
+    "Has Close to You Alone on it, the tune he later named an album after."
+   ]
+  ],
+  "text": [
+   {
+    "t": "He joined [[roach|Max Roach]]’s band in 1967 and met the trumpeter Charles Tolliver there. Four years later they started [[strata|Strata-East]].",
+    "s": [
+     1
+    ]
+   },
+   {
+    "t": "In August 1969 he recorded Medina with [[hutcherson|Bobby Hutcherson]] and [[land|Harold Land]]. Blue Note didn’t put it out until 1980.",
+    "s": [
+     2
+    ]
+   },
+   {
+    "t": "In 1990 he made an album called Close to You Alone, which is the name of a [[mcbee|Cecil McBee]] tune. McBee plays bass on it.",
+    "s": [
+     3
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Obituary, WBGO",
+    "url": "https://www.wbgo.org/post/stanley-cowell-pianist-composer-and-educator-kaleidoscopic-view-jazz-dead-79",
+    "gave": "Max Roach and Strata-East"
+   },
+   {
+    "name": "Session notes for Medina",
+    "url": "https://blp1553.blogspot.com/2021/04/lt-1086.html",
+    "gave": "The Medina session"
+   },
+   {
+    "name": "Cecil McBee, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cecil_McBee",
+    "gave": "The 1990 album"
+   }
+  ]
+ },
+ {
+  "id": "mcbee",
+  "name": "Cecil McBee",
+  "what": "Bassist. Born in Tulsa, Oklahoma, in 1935.",
+  "seen": [
+   [
+    "spirit",
+    "Bass, and he wrote Close to You Alone."
+   ],
+   [
+    "musa",
+    "Made in the studio where he recorded Mutima."
+   ]
+  ],
+  "text": [
+   {
+    "t": "He started on clarinet and switched to bass at 17, playing in clubs around Tulsa.",
+    "s": [
+     1
+    ]
+   },
+   {
+    "t": "He recorded his first album as a leader, Mutima, for [[strata|Strata-East]] on May 8, 1974, at Minot Studios in White Plains. [[cowell|Stanley Cowell]] had made Musa in the same studio five months before.",
+    "s": [
+     2,
+     3
+    ]
+   },
+   {
+    "t": "He wrote Close to You Alone, the tune on Spirit Sensitive that Philip Arneill kept hearing in Japanese jazz bars.",
+    "s": [
+     4
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Cecil McBee, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cecil_McBee",
+    "gave": "His early years"
+   },
+   {
+    "name": "Mutima, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mutima",
+    "gave": "The Mutima session"
+   },
+   {
+    "name": "Record sleeve, Discogs",
+    "url": "https://www.discogs.com/release/33558174-Stanley-Cowell-Musa-Ancestral-Streams",
+    "gave": "The Musa session"
+   },
+   {
+    "name": "Spirit Sensitive, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Spirit_Sensitive",
+    "gave": "Who wrote the tune"
+   }
+  ]
+ },
+ {
+  "id": "land",
+  "name": "Harold Land",
+  "what": "Tenor saxophonist, 1928 to 2001. Born in Houston, lived in Los Angeles.",
+  "seen": [
+   [
+    "topology",
+    "Tenor saxophone, and he wrote World Peace."
+   ],
+   [
+    {
+     "back": "Medina"
+    },
+    "Tenor saxophone and flute."
+   ]
+  ],
+  "text": [
+   {
+    "t": "In 1954 he joined the quintet led by Clifford Brown and [[roach|Max Roach]]. He left after two years to be near his family in Los Angeles.",
+    "s": [
+     1
+    ]
+   },
+   {
+    "t": "In the late sixties he led a quintet with [[hutcherson|Bobby Hutcherson]]. [[cowell|Stanley Cowell]] was the pianist when they recorded Medina in 1969.",
+    "s": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": "From 1983 he was in the Timeless All Stars, who toured Japan. Topology was recorded the year after.",
+    "s": [
+     3
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "All About Jazz",
+    "url": "https://www.allaboutjazz.com/musicians/harold-land",
+    "gave": "Brown, Roach and Hutcherson"
+   },
+   {
+    "name": "Session notes for Medina",
+    "url": "https://blp1553.blogspot.com/2021/04/lt-1086.html",
+    "gave": "The Medina session"
+   },
+   {
+    "name": "Los Angeles Jazz Society",
+    "url": "https://lajazz.org/harold-land-1991",
+    "gave": "The Timeless All Stars"
+   }
+  ]
+ },
+ {
+  "id": "hutcherson",
+  "name": "Bobby Hutcherson",
+  "what": "Vibraphonist.",
+  "seen": [
+   [
+    {
+     "back": "Medina"
+    },
+    "His group, and two of his tunes."
+   ],
+   [
+    "musa",
+    "Cowell, his pianist on Medina, by himself four years later."
+   ],
+   [
+    "topology",
+    "Land, his saxophonist on Medina, fifteen years later."
+   ]
+  ],
+  "text": [
+   {
+    "t": "He and [[land|Harold Land]] started a quintet in California in early 1968. He’d lost the permit that musicians needed to play New York nightclubs, after an arrest there.",
+    "s": [
+     1
+    ]
+   },
+   {
+    "t": "On August 11, 1969 they recorded Medina, with [[cowell|Stanley Cowell]] on piano. It stayed on the shelf until 1980.",
+    "s": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Review of Medina, Jazzwise",
+    "url": "https://jazzwise.com/review/bobby-hutcherson-medina",
+    "gave": "The quintet and the permit"
+   },
+   {
+    "name": "Session notes for Medina",
+    "url": "https://blp1553.blogspot.com/2021/04/lt-1086.html",
+    "gave": "The Medina session"
+   }
+  ]
+ },
+ {
+  "id": "roach",
+  "name": "Max Roach",
+  "what": "Drummer.",
+  "seen": [
+   [
+    "musa",
+    "Has Equipoise on it, five years after Roach recorded it."
+   ],
+   [
+    "topology",
+    "Harold Land, thirty years after he joined Roach."
+   ]
+  ],
+  "text": [
+   {
+    "t": "[[land|Harold Land]] joined the quintet Roach led with Clifford Brown in 1954.",
+    "s": [
+     1
+    ]
+   },
+   {
+    "t": "[[cowell|Stanley Cowell]] joined his band in 1967. He wrote half the music on Roach’s 1968 album Members, Don’t Git Weary, and Equipoise is one of those pieces.",
+    "s": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "All About Jazz",
+    "url": "https://www.allaboutjazz.com/musicians/harold-land",
+    "gave": "Harold Land"
+   },
+   {
+    "name": "Obituary, WBGO",
+    "url": "https://www.wbgo.org/post/stanley-cowell-pianist-composer-and-educator-kaleidoscopic-view-jazz-dead-79",
+    "gave": "Stanley Cowell"
+   }
+  ]
+ },
+ {
+  "id": "strata",
+  "name": "Strata-East",
+  "what": "Record label, New York. Started in 1971.",
+  "seen": [
+   [
+    "musa",
+    "Released on the label he co-founded."
+   ],
+   [
+    "spirit",
+    "The pianist and the bassist both made records for it."
+   ]
+  ],
+  "text": [
+   {
+    "t": "[[cowell|Stanley Cowell]] and Charles Tolliver couldn’t find a label that would pay what they thought was a fair advance, so they put their next album out themselves. They took the idea partly from Strata, a label run by musicians in Detroit.",
+    "s": [
+     1
+    ]
+   },
+   {
+    "t": "It released dozens of albums over the next ten years. [[mcbee|Cecil McBee]]’s first came out in 1974. John Hicks, the pianist on Spirit Sensitive, recorded one in 1975 that came out in 1980.",
+    "s": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Obituary, Artdaily",
+    "url": "https://artdaily.com/news/131308/Stanley-Cowell--jazz-pianist-with-a-wide-range--dies-at-79",
+    "gave": "How it began"
+   },
+   {
+    "name": "Mutima, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mutima",
+    "gave": "Cecil McBee’s album"
+   },
+   {
+    "name": "Hells Bells, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hells_Bells_(album)",
+    "gave": "John Hicks’s album"
+   }
+  ]
+ },
+ {
+  "id": "aacm",
+  "name": "The AACM",
+  "what": "Association for the Advancement of Creative Musicians. Chicago, 1965.",
+  "seen": [
+   [
+    "skies",
+    "By one of the founders, 28 years later."
+   ],
+   [
+    "spirit",
+    "By a member from the next generation."
+   ]
+  ],
+  "text": [
+   {
+    "t": "[[skies|Phil Cohran]] started it with Muhal Richard Abrams, Steve McCall and Jodie Christian. He left later, partly because they disagreed about tradition.",
+    "s": [
+     1
+    ]
+   },
+   {
+    "t": "[[spirit|Chico Freeman]] joined while he was a student at Northwestern, and studied composition with Abrams.",
+    "s": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Obituary, The Vinyl Factory",
+    "url": "https://thevinylfactory.com/features/artistic-heritage-kelan-phil-cohran-obituary/",
+    "gave": "How it began"
+   },
+   {
+    "name": "New York City Jazz Record, November 2025",
+    "url": "https://nycjazzrecord.com/wp-content/uploads/2025/10/8-9.pdf",
+    "gave": "Chico Freeman"
+   }
+  ]
+ },
+ {
+  "id": "ewf",
+  "name": "Earth, Wind & Fire",
+  "what": "Maurice White’s band.",
+  "seen": [
+   [
+    "skies",
+    "Cohran plays his electric thumb piano all through it."
+   ],
+   [
+    "spirit",
+    "Chico Freeman, a few years after playing with them."
+   ]
+  ],
+  "text": [
+   {
+    "t": "White wrote that he first saw a kalimba at the theater [[skies|Phil Cohran]] ran on the South Side of Chicago.",
+    "s": [
+     1
+    ]
+   },
+   {
+    "t": "After college, [[spirit|Chico Freeman]] played with the band.",
+    "s": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Sun Ra newsletter",
+    "url": "https://sunra.substack.com/p/phil-cohran",
+    "gave": "Maurice White and the kalimba"
+   },
+   {
+    "name": "New York City Jazz Record, November 2025",
+    "url": "https://nycjazzrecord.com/wp-content/uploads/2025/10/8-9.pdf",
+    "gave": "Chico Freeman"
+   }
+  ]
+ },
+ {
+  "id": "thumb",
+  "name": "Thumb piano",
+  "what": "Kalimba is one of its names.",
+  "seen": [
+   [
+    "musa",
+    "On Travelin’ Man."
+   ],
+   [
+    "skies",
+    "Cohran’s electric one."
+   ]
+  ],
+  "text": [
+   {
+    "t": "[[cowell|Stanley Cowell]] plays one on Travelin’ Man, as a duet with his own electric piano.",
+    "s": [
+     1
+    ]
+   },
+   {
+    "t": "[[skies|Phil Cohran]] made an electric one that could play beyond the usual twelve notes. He called it the Frankiphone, after his mother.",
+    "s": [
+     2
+    ]
+   },
+   {
+    "t": "Maurice White of [[ewf|Earth, Wind & Fire]] first saw one at Cohran’s theater.",
+    "s": [
+     3
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Record sleeve, Discogs",
+    "url": "https://www.discogs.com/release/33558174-Stanley-Cowell-Musa-Ancestral-Streams",
+    "gave": "Travelin’ Man"
+   },
+   {
+    "name": "Obituary, The Vinyl Factory",
+    "url": "https://thevinylfactory.com/features/artistic-heritage-kelan-phil-cohran-obituary/",
+    "gave": "The Frankiphone"
+   },
+   {
+    "name": "Sun Ra newsletter",
+    "url": "https://sunra.substack.com/p/phil-cohran",
+    "gave": "Maurice White"
+   }
+  ]
+ }
+]

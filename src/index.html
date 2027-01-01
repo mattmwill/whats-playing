@@ -200,13 +200,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </style>
 
 <style>
-.walls{display:grid;gap:34px;margin-top:26px}
-.walls h2{font-weight:700;font-size:18px;margin-bottom:12px}
-.bin{border-bottom:12px solid var(--ink)}
-.bin a{display:block;position:relative;height:100px;margin-bottom:-34px;padding:15px 18px;border-radius:6px 6px 0 0;color:#1d1c1a;text-decoration:none;font-family:var(--hand);font-size:33px;line-height:1;box-shadow:0 -1px 0 rgb(255 255 255/.7) inset,0 0 0 1px rgb(0 0 0/.09),0 -5px 10px -5px rgb(0 0 0/.22);transition:transform .4s var(--ease)}
-.bin a:nth-child(3n+1){margin-inline:0 22px;rotate:-.5deg}.bin a:nth-child(3n+2){margin-inline:18px 4px;rotate:.35deg}.bin a:nth-child(3n){margin-inline:6px 14px;rotate:-.15deg}
-.bin a:last-child{margin-bottom:-8px}
-.bin a:focus-visible{transform:translateY(-12px)}@media(hover:hover){.bin a:hover{transform:translateY(-12px)}}
+/* Crates, with the front few covers standing up out of them */
+.walls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:54px 18px;margin-top:52px}
+.box{display:flex;flex-direction:column;text-decoration:none}
+.up{display:block;position:relative;aspect-ratio:1/.74;margin:0 6%;clip-path:inset(-40% -12% 0)}
+.up>span{position:absolute;left:0;right:0;top:0;aspect-ratio:1;transform-origin:50% 0;transform:translateY(calc(var(--i)*-7%)) scale(calc(1 - var(--i)*.05));box-shadow:0 0 0 1px rgb(0 0 0/.14),0 -3px 8px -4px rgb(0 0 0/.4);transition:transform .4s var(--ease)}
+.up img,.up svg{display:block;width:100%;height:100%;object-fit:cover}
+.board{position:relative;flex:1;display:block;background:linear-gradient(rgb(255 255 255/.1),transparent 9px),var(--ink);color:var(--room);padding:14px 14px 16px;border-radius:2px;box-shadow:0 -6px 10px -4px rgb(0 0 0/.35)}
+.board b{display:block;font-weight:700;font-size:18px;line-height:1.25;text-wrap:balance}.board small{display:none;font-size:15px;line-height:1.45;margin-top:6px}
+.box:focus-visible .up>span:first-child,.box:active .up>span:first-child{transform:translateY(-7%)}@media(hover:hover){.box:hover .up>span:first-child{transform:translateY(-7%)}}
+@media(min-width:700px){.walls{gap:64px 34px}.board{padding:18px 20px 22px}.board b{font-size:21px}.board small{display:block}}
+@media(min-width:1000px){.walls{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin-top:78px}}
 .door{display:block;margin-top:40px;background:var(--ink);color:var(--room);text-decoration:none;padding:26px 22px;max-width:480px;border-radius:3px 3px 0 0}
 .door b{display:block;font-size:38px}
 .find{margin-top:34px;max-width:480px;min-height:60vh}
@@ -215,11 +219,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .find input:focus-visible{outline:0;border-bottom-width:4px}.find input::-webkit-search-cancel-button{display:none}
 .find li a{display:block;padding:11px 0;line-height:1.35;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);text-decoration:none}
 .find li b,.find li span{display:block}.find li span{font-size:15px}
-@media(min-width:760px){.walls{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 40px}}
-@media(min-width:1100px){.walls{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}.bin a{height:124px;font-size:31px}.bin a:last-child{margin-bottom:-8px}}
 </style>
 <main id="v-sections" class="page" hidden>
- <h1>Have a look around</h1>
+ <h1>Crates</h1>
  <div class="walls" id="walls"></div>
  <a class="door" href="#back-room"><b class="hand">Back room</b>Records I haven’t fully researched yet.</a>
  <div class="find"><button type="button" id="find-open" aria-expanded="false" aria-controls="find-box">Looking for a name?</button>
@@ -238,6 +240,30 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #v-shelf .note{font-size:15px;max-width:34em}
 </style>
 <main id="v-shelf" class="page" hidden></main>
+
+<style>
+/* The placard, the way it is in a gallery: who, where, when, and where each statement came from */
+.placard{margin-top:18px;padding-top:16px;border-top:1.5px solid var(--ink);max-width:36em}
+.placard p{font-size:17px;line-height:1.58;margin-top:11px;text-wrap:pretty}
+.placard .made{font-weight:700;line-height:1.4;margin-top:0}
+.placard .unsure{font-weight:700;margin-top:20px}.placard .unsure+p{margin-top:4px}
+.band .plays small{display:inline}.band .plays{line-height:1.4}
+#v-name .placard{border-top:0;padding-top:0;margin-top:0}
+.placard sup{white-space:nowrap;font-size:11.5px;line-height:0;margin-left:3px;opacity:.75;font-weight:400;letter-spacing:.04em}
+.name{font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;position:relative}
+.name::after{content:"";position:absolute;inset:-9px -4px}.name:active{opacity:.55}
+.sources{margin:0;padding:0 0 16px 1.5em;font-size:16px;line-height:1.45}.sources li{display:list-item;list-style:decimal;border:0!important;padding:5px 0}.sources a{font-weight:500}.sources span{display:block;font-size:14.5px}
+.who2{display:grid;gap:34px;margin-top:20px}
+.who2 h2{font-weight:700;font-size:18px}
+.with a{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:center;padding:13px 0;text-decoration:none;line-height:1.45}
+.with .mini{width:112px;height:112px;box-shadow:0 0 0 1px rgb(0 0 0/.14),0 10px 12px -8px rgb(0 0 0/.5);transition:transform .4s var(--ease)}
+.with .none{display:flex;align-items:center;justify-content:center;font-family:var(--hand);font-size:22px;line-height:1;text-align:center;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.with b{display:block;margin-top:4px}.with small{display:block;font-size:14.5px}
+@media(hover:hover){.with a:hover .mini{transform:translateY(-4px)}}
+#v-name .by{margin-bottom:14px}
+@media(min-width:760px){.who2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:start}.srcs{grid-column:1}.with{grid-column:2;grid-row:1/3}}
+</style>
+<main id="v-name" class="page" hidden></main>
 
 <style>
 #v-back-room{--kraft:#b99a6b}
@@ -327,7 +353,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .by::after,.band dd a::after,.fold a::after,.aside a::after{content:"";position:absolute;inset:-11px -8px}
 .band dd a,.fold a,.aside a{position:relative}
 </style>
-<nav class="tabs" id="tabs" aria-label="Around the shop"><a href="#" data-v="room">Out front</a><a href="#sections" data-v="sections">Sections</a><a href="#shelf" data-v="shelf">Your shelf</a><a href="#at-a-shop" data-v="at-a-shop">At a shop</a></nav>
+<nav class="tabs" id="tabs" aria-label="Around the shop"><a href="#" data-v="room">Out front</a><a href="#sections" data-v="sections">Crates</a><a href="#shelf" data-v="shelf">Your shelf</a><a href="#at-a-shop" data-v="at-a-shop">At a shop</a></nav>
 <div class="sr" id="live" aria-live="polite"></div>
 
 <script type="application/json" id="shop-data">/*DATA*/</script>

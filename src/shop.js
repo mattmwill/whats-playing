@@ -54,7 +54,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false
 /* ---------- The crate ---------- */
 const stage=$('stage'),deck=$('deck'),driver=$('driver'),said=$('said'),room=$('v-room'),crate=$('crate'),jacket=$('jacket'),spread=$('spread'),book=$('book'),lid=$('lid'),inner=$('inner'),leaf=$('leaf');
 let list=[],at=0,ctx='',cameBy=null,els=new Map(),disc=null,settleT=0,shown=-1;
-const FRONT=()=>[...DATA.order.map(id=>({id})),{card:{name:'That’s the front crate',note:'Flip back through, try the sections, or duck into the back room.',paper:'#f7f7f2',end:1}}];
+const FRONT=()=>[...DATA.order.map(id=>({id})),{card:{name:'That’s the front crate',note:'Flip back through, try another crate, or look in the back room.',paper:'#f7f7f2',end:1}}];
 const sectionList=c=>[{card:c},...c.ids.map(id=>({id}))];
 const lookOf=it=>it.id?R.get(it.id).look:WALL;
 const strip=r=>`<div class="obi"><div><b>${esc(r.title)}</b><span>${esc(r.strip||r.artist)}</span></div><div style="flex-direction:column;align-items:center">${r.native?`<em lang="ja">${esc(r.native)}</em>`:''}<em${r.year.length>4?' class="span"':''}>${esc(r.year)}</em></div></div>`;
@@ -167,26 +167,32 @@ const setKeep=(b,id)=>{const on=shelf.kept.has(id);b.textContent=on?'Kept':'Keep
 const arrows=()=>`<button type="button" class="flip b" data-flip="-1" aria-label="Flip back"${at<1?' disabled':''}><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button type="button" class="flip" data-flip="1" aria-label="Flip on"${at>=list.length-1?' disabled':''}><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>`;
 function speak(){
   const it=list[at],f=document.activeElement?.dataset?.flip,refocus=()=>f&&said.querySelector(`[data-flip="${f}"]:not(:disabled)`)?.focus({preventScroll:true});clearOut();
-  if(!it.id){const c=it.card;said.innerHTML=c.end?`<h1 class="line">Nothing else out here just now.</h1><div class="do"><a class="btn full" href="#sections">Sections</a><a class="btn" href="#back-room">Back room</a>${arrows()}</div>`
-      :`<h1 class="sr">${esc(c.name)}. ${esc(c.note)}</h1><p class="line">First up, ${esc(R.get(list[1].id).title)} by ${esc(R.get(list[1].id).artist)}.</p><div class="do"><button type="button" class="btn full" data-flip="1">Flip through</button><a class="btn" href="#sections">Other sections</a></div>`;return}
+  if(!it.id){const c=it.card;said.innerHTML=c.end?`<h1 class="line">Nothing else out here just now.</h1><div class="do"><a class="btn full" href="#sections">Crates</a><a class="btn" href="#back-room">Back room</a>${arrows()}</div>`
+      :`<h1 class="sr">${esc(c.name)}. ${esc(c.note)}</h1><p class="line">First up, ${esc(R.get(list[1].id).title)} by ${esc(R.get(list[1].id).artist)}.</p><div class="do"><button type="button" class="btn full" data-flip="1">Flip through</button><a class="btn" href="#sections">Other crates</a></div>`;return}
   const r=R.get(it.id);
   said.innerHTML=`${cameBy&&cameBy.to===r.id?`<a class="by hand" href="#${cameBy.from}">From ${esc(R.get(cameBy.from).title)}, by way of ${esc(cameBy.why)}</a>`:''}<p class="line">${esc(r.line)}</p><h1 class="who"><b>${esc(r.title)}</b> by ${esc(r.artist)}</h1>
   <div class="do"><button type="button" class="btn full" id="pull" aria-expanded="false" aria-controls="jacket">Open it up</button><button type="button" class="btn keep" id="keep" data-id="${r.id}"></button>${arrows()}</div>`;
   setKeep($('keep'),r.id);refocus();
 }
+// A name you can tap, written [[id|as it reads]], and the little numbers that say where each statement came from.
+const PEOPLE=new Map(DATA.people.map(n=>[n.id,n]));
+const rich=t=>esc(t).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,(_,i,w)=>`<a class="name" href="#${PEOPLE.has(i)?'name-':''}${i}">${w}</a>`);
+const from_=x=>`<sup>${[...x.s].sort((a,b)=>a-b).join(',')}</sup>`, said_=x=>`<p>${rich(x.t)}${from_(x)}</p>`;
+const placard=p=>`<div class="placard">${p.made?`<p class="made">${rich(p.made.t)}${from_(p.made)}</p>`:''}${p.text.map(said_).join('')}${p.open?`<p class="unsure">What I couldn’t settle</p>${p.open.map(said_).join('')}`:''}</div>`;
+const sourced=p=>`<ol class="sources">${p.sources.map(s=>`<li>${link(s.url,s.name)}<span>${esc(s.gave)}</span></li>`).join('')}</ol>`;
 const link=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 const slip=id=>{const b=DATA.back.find(x=>x.title===DATA.tucked[id]);return b?`<aside class="slip"><h3 class="hand">Tucked behind this one</h3><p>${esc(b.title)}${b.artist!==b.title?', '+esc(b.artist):''}. ${esc(b.why)}</p><small>From the back room, so I haven’t fully researched it.</small>${link(b.url,'Seen at '+b.where)}</aside>`:''};
 function writeNotes(r){
   const b=r.buy,h=r.hear,q=[
-   ['The story',`<p>${esc(r.why)}</p>`],
+   ...(r.placard?[]:[['The story',`<p>${esc(r.why)}</p>`]]),
    ['Where to start',`<p>${esc(r.start)}</p>`],
    ['On a good system',`<p>${esc(r.system)}</p>`],
-   ['Buying a copy',`<p class="price">${esc(b.fair)}</p><p><b>${esc(b.status)}.</b> ${esc(b.look)}</p><p>${esc(b.more)}</p>${b.unsure?`<p><b>Not sure:</b> ${esc(b.unsure)}</p>`:''}<p>${b.shop?link(b.shop.url,'See it at '+b.shop.name)+'<br>':''}<small>Prices checked ${day(b.checked)}. They move.</small></p>`]];
+   ['Buying a copy',`<p class="price">${esc(b.fair)}</p><p><b>${esc(b.status)}.</b> ${esc(b.look)}</p><p>${esc(b.more)}</p>${b.unsure?`<p><b>Not sure:</b> ${esc(b.unsure)}</p>`:''}<p>${b.shop?link(b.shop.url,'See it at '+b.shop.name)+'<br>':''}<small>Prices checked ${day(b.checked)}. They move.</small></p>`],...(r.placard?[['Where this comes from',sourced(r.placard)]]:[])];
   const band=document.createElement('div');band.className='band';band.id='band';
   band.innerHTML=`<h2>${esc(r.title)}</h2><p class="artist">${esc(r.artist)}${r.native?` <span lang="ja">${esc(r.native)}</span>`:''}</p>
-   <dl><dt>Made</dt><dd>${esc(r.year)}</dd><dt>Look for</dt><dd>${esc(r.label)}, ${esc(r.cat)}</dd><dt>Sent by</dt>${r.led.map(l=>`<dd>${link(l.url,l.who)}<small>${esc(l.said)}</small></dd>`).join('')}</dl>
+   <dl><dt>Made</dt><dd>${esc(r.year)}</dd><dt>Look for</dt><dd>${esc(r.label)}, ${esc(r.cat)}</dd>${r.players?`<dt>Playing</dt>${r.players.map(([w,i])=>`<dd class="plays">${rich(w)} <small>${rich(i)}</small></dd>`).join('')}`:''}<dt>Sent by</dt>${r.led.map(l=>`<dd>${link(l.url,l.who)}<small>${esc(l.said)}</small></dd>`).join('')}</dl>
    ${h.apple?`<div class="play"><button type="button" class="btn" id="play" aria-expanded="false">Play it here</button><a class="btn" href="${esc(h.apple)}" target="_blank" rel="noopener">Open in Apple Music</a></div><div class="player" id="player"></div>${h.note?`<p class="aside">${esc(h.note)}</p>`:''}`:`<p class="aside"><b>${esc(h.none)}</b></p>${h.alt?`<p class="aside">${esc(h.alt.why)} ${link(h.alt.url,h.alt.name)}</p>`:''}`}`;
-  leaf.innerHTML=`<div class="told"><p>${esc(r.sound)}</p><ul class="ask">${q.map(([t,a],i)=>`<li><button type="button" aria-expanded="false" aria-controls="a${i}">${t}</button><div class="fold" id="a${i}"><div>${a}</div></div></li>`).join('')}</ul></div>`;
+  leaf.innerHTML=`<div class="told"><p>${esc(r.sound)}</p>${r.placard?placard(r.placard):''}<ul class="ask">${q.map(([t,a],i)=>`<li><button type="button" aria-expanded="false" aria-controls="a${i}">${t}</button><div class="fold" id="a${i}"><div>${a}</div></div></li>`).join('')}</ul></div>`;
   inner.innerHTML='';leaf.prepend(band);seat();
   $('outer').innerHTML=`<div style="--o:${r.look.obi};--oi:${r.look.obiInk}">${front(r)}</div>`;
   $('loose').innerHTML=`<div class="on"><h3 class="hand">If you like this one</h3>${r.to.map(([to,why,t])=>{const o=R.get(to);return`<a href="#${to}" data-from="${r.id}" data-why="${esc(why)}"><span class="mini">${svg(to)}</span><span>${esc(t)}<b>${esc(o.title)}, ${esc(o.artist)}</b></span></a>`}).join('')}</div>${slip(r.id)}<p class="dates">On the shelves since ${day(r.added)}.</p>`;
@@ -272,7 +278,16 @@ room.addEventListener('click',e=>{
 });
 
 /* ---------- The rest of the shop ---------- */
-$('walls').innerHTML=DATA.sections.map(w=>`<section><h2>${esc(w.wall)}</h2><div class="bin">${w.cards.map(c=>`<a href="#section-${c.id}" style="background:${esc(c.paper)}">${esc(c.name)}</a>`).join('')}</div></section>`).join('');
+$('walls').innerHTML=[...CARDS.values()].map(c=>`<a class="box" href="#section-${c.id}"><span class="up">${c.ids.slice(0,4).map((id,i)=>`<span style="--i:${i};z-index:${9-i};background:${R.get(id).look.obi}">${svg(id,400)}</span>`).join('')}</span><span class="board"><b>${esc(c.name)}</b><small>${esc(c.note)}</small></span></a>`).join('');
+// A page for a person, a label or a thing. You only get here from a record, and it sends you on to others.
+let insideOf=null;
+function drawName(n){
+  const r=insideOf&&R.get(insideOf);
+  $('v-name').innerHTML=`${r?`<a class="by hand" href="#${r.id}">Back to ${esc(r.title)}</a>`:''}<h1>${esc(n.name)}</h1><p class="lead">${esc(n.what)}</p><div class="who2"><div>${placard(n)}</div>
+  <div class="with"><h2>${n.seen.length>2?'These records':'Both records'}</h2>${n.seen.map(([w,role])=>{if(typeof w==='string'){const o=R.get(w);return`<a href="#${w}"><span class="mini">${svg(w,300)}</span><span>${esc(role)}<b>${esc(o.title)}, ${esc(o.artist)}</b></span></a>`}
+    const b=DATA.back.find(x=>x.title===w.back);return`<a href="${esc(b.url)}" target="_blank" rel="noopener"><span class="mini none">Back room</span><span>${esc(role)}<b>${esc(b.title)}, ${esc(b.artist)}</b><small>Not fully researched. Seen at ${esc(b.where)}.</small></span></a>`}).join('')}</div>
+  <div class="srcs"><h2>Where this comes from</h2>${sourced(n)}</div></div>`;
+}
 $('scraps').innerHTML=DATA.back.map(b=>`<li><b>${esc(b.title)}</b>${b.artist!==b.title?`<br>${esc(b.artist)}`:''}<p>${esc(b.why)}</p>${link(b.url,'Seen at '+b.where)}<small>${day(b.added)}</small></li>`).join('');
 {const c=DATA.corner;$('v-noticeboard').innerHTML=`<h1>Noticeboard</h1><p class="lead">Where to go in Austin, who sends me records, and how much of this I’m sure about.</p>
  <h2 class="hand">Around Austin</h2><div class="pins">${c.austin.map(a=>`<section><h3>${esc(a.name)}</h3><p>${esc(a.what)}</p><p>${esc(a.where)}</p><p class="hrs">${esc(a.hours)}</p><small>${esc(a.how)} Checked ${day(c.checked)}.</small>${`<a class="go" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.url.replace(/^https:\/\/|\/(home)?$/g,''))}</a>`}</section>`).join('')}</div>
@@ -304,25 +319,26 @@ $('v-at-a-shop').addEventListener('click',e=>{const b=e.target.closest('button')
   else{openRow=openRow===b.dataset.row?'':b.dataset.row;drawAtShop();scrollTo(0,y);document.querySelector(`[data-row=${b.dataset.row}]`).focus({preventScroll:true})}});
 
 const plain=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').toLowerCase();
-const INDEX=[...DATA.records.map(r=>({t:plain([r.artist,r.title,r.label,r.native||'',...r.names,r.sound,r.why,r.system].join(' ')),h:'#'+r.id,a:r.title,b:r.artist})),...DATA.back.map(b=>({t:plain(b.artist+' '+b.title),h:'#back-room',a:b.title,b:b.artist+', in the back room'}))];
+const INDEX=[...DATA.records.map(r=>({t:plain([r.artist,r.title,r.label,r.native||'',...r.names,...(r.players||[]).map(p=>p[0]),r.sound,r.why||'',r.system].join(' ')),h:'#'+r.id,a:r.title,b:r.artist})),...DATA.people.map(n=>({t:plain(n.name+' '+n.what),h:'#name-'+n.id,a:n.name,b:n.what})),...DATA.back.map(b=>({t:plain(b.artist+' '+b.title),h:'#back-room',a:b.title,b:b.artist+', in the back room'}))];
 const find=()=>{const q=plain($('find-name').value.trim());$('found').innerHTML=q.length<2?'':(INDEX.filter(x=>x.t.includes(q)).slice(0,8).map(x=>`<li><a href="${x.h}"><b>${esc(x.a)}</b><span>${esc(x.b)}</span></a></li>`).join('')||'<li style="padding:12px 0">Not here yet.</li>')};
 $('find-name').addEventListener('input',find);
 $('find-open').addEventListener('click',()=>{const f=$('find-box');f.hidden=!f.hidden;$('find-open').setAttribute('aria-expanded',!f.hidden);if(!f.hidden){$('find-name').focus({preventScroll:true});$('find-open').scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'})}});
 
 /* ---------- Walking around ---------- */
-const VIEWS=['room','sections','shelf','back-room','noticeboard','at-a-shop'];
-function show(v){view=v;for(const i of VIEWS)$('v-'+i).hidden=i!==v;body.classList.toggle('shopmode',v==='at-a-shop');if(v!=='room'){shut(1);paintRoom(v==='back-room'?{room:'#c2a273',ink:'#241a0c'}:WALL)}
+const VIEWS=['room','sections','shelf','back-room','noticeboard','at-a-shop','name'];
+function show(v){view=v;for(const i of VIEWS)$('v-'+i).hidden=i!==v;body.classList.toggle('shopmode',v==='at-a-shop');if(v!=='room'){shut(1);paintRoom(v==='back-room'?{room:'#c2a273',ink:'#241a0c'}:v==='name'&&insideOf?R.get(insideOf).look:WALL)}
   document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v||(a.dataset.v==='sections'&&(v==='back-room'||(v==='room'&&ctx.startsWith('section-'))))||0?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(v==='room'&&ctx.startsWith('section-'))document.querySelector('.tabs [data-v=room]').removeAttribute('aria-current')}
 function whatsOn(){ // something different is on each time you walk in
   const o=DATA.order,last=box.get('last-on');let id=o[0];if(last){do id=o[Math.floor(Math.random()*o.length)];while(id===last&&o.length>1)}box.set('last-on',id);return id}
 let playingNow=null;
 function route(){
-  const h=location.hash.slice(1);scrollTo(0,0);
-  if(R.has(h)){const handed=view==='room'&&cameBy?.to===h;if(cameBy&&cameBy.to!==h)cameBy=null;playingNow=h;ctx='front';show('room');const l=FRONT();openCrate(l,l.findIndex(x=>x.id===h),'front',handed);return}
+  const h=location.hash.slice(1),back=view==='name'?insideOf:null,reopen=id=>{if(back===id&&ready()){fold=1;opened()}};scrollTo(0,0);
+  if(h.startsWith('name-')&&PEOPLE.has(h.slice(5))){if(view==='room'&&list[at]?.id)insideOf=list[at].id;else if(view!=='name')insideOf=null;drawName(PEOPLE.get(h.slice(5)));show('name');return}
+  if(R.has(h)){const handed=view==='room'&&cameBy?.to===h;if(cameBy&&cameBy.to!==h)cameBy=null;playingNow=h;ctx='front';show('room');const l=FRONT();openCrate(l,l.findIndex(x=>x.id===h),'front',handed);reopen(h);return}
   if(h.startsWith('section-')&&CARDS.has(h.slice(8))){cameBy=null;ctx=h;show('room');openCrate(sectionList(CARDS.get(h.slice(8))),0,h);return}
   if(h!=='room'&&VIEWS.includes(h)){show(h);if(h==='shelf')drawShelf();if(h==='at-a-shop'){openRow='';grip='list';drawAtShop()}return}
-  cameBy=null;const id=playingNow&&view!==''?playingNow:whatsOn();playingNow=id;ctx='front';show('room');const l=FRONT();openCrate(l,l.findIndex(x=>x.id===id),'front');
+  cameBy=null;const id=playingNow&&view!==''?playingNow:whatsOn();playingNow=id;ctx='front';show('room');const l=FRONT();openCrate(l,l.findIndex(x=>x.id===id),'front');reopen(id);
 }
 // If the host shows its badge in the corner, the tabs stand above it. Hide the badge and they sit back down.
 const badge=()=>{const f=$('nl-badge-frame'),h=f&&f.getBoundingClientRect().height>0&&getComputedStyle(f).visibility!=='hidden'&&innerWidth<1000?'54px':'0px',s=document.documentElement.style;if(s.getPropertyValue('--badge')!==h){s.setProperty('--badge',h);if(view==='room'&&!drag)measure()}};
